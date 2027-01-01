@@ -1,0 +1,5 @@
+.git/
+.github/
+supabase/
+wrangler.jsonc
+.assetsignore
