@@ -1087,6 +1087,56 @@ iframe[src*="app.netlify.com"],
   .product-related{margin-top:28px}
 }
 
+
+/* LARGE-SCREEN NAVIGATION — left sidebar; phones retain the bottom bar */
+.sidebar-brand{display:none}
+@media(min-width:680px){
+  body{padding-bottom:0!important}
+  .header{margin-left:224px;padding:13px 28px}
+  .header .logo{display:none}
+  .container{width:auto;max-width:1180px;margin:0 32px 0 256px;padding:28px 0 42px;overflow-x:clip}
+  .bottom-nav{
+    position:fixed;top:0;bottom:0;left:0;right:auto;z-index:50;
+    width:224px;display:flex;flex-direction:column;align-items:stretch;gap:8px;
+    padding:27px 16px 22px;
+    border-top:0;border-right:1px solid #303034;
+    background:rgba(13,13,15,.98);backdrop-filter:blur(18px);
+  }
+  .sidebar-brand{
+    display:flex;align-items:center;gap:12px;
+    min-height:68px;margin:0 4px 22px;padding:0 9px 20px;
+    border-bottom:1px solid #303034;cursor:pointer;user-select:none;
+  }
+  .sidebar-brand-mark{
+    display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
+    border:1px solid #55534d;border-radius:12px;
+    background:#1c1c1f;color:#eeeae2;font-size:22px;font-weight:850;letter-spacing:-.06em;
+  }
+  .sidebar-brand-copy{display:grid;gap:3px;line-height:1}
+  .sidebar-brand-copy strong{color:#f4f3ef;font-size:17px;font-weight:850;letter-spacing:.055em}
+  .sidebar-brand-copy small{color:#a3a2a0;font-size:9px;font-weight:700;letter-spacing:.22em}
+  .nav-btn{
+    display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+    gap:14px;width:100%;min-height:54px;padding:0 15px;
+    border:1px solid transparent;border-radius:11px;
+    color:#a3a2a0;font-size:14px;font-weight:620;text-align:left;
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .nav-btn svg{width:21px;height:21px;flex:0 0 21px}
+  .nav-btn span{white-space:nowrap}
+  .nav-btn:active svg,.nav-btn:active span{transform:none}
+  .nav-btn.active{
+    color:#f4f3ef;font-weight:750;
+    background:#202024;border-color:#39393e;
+  }
+  .nav-btn.active svg{transform:none}
+  .nav-btn:hover:not(.active){background:#19191c;color:#e5e2da}
+  body.product-open .bottom-nav{display:flex}
+}
+@media(max-width:679px){
+  .sidebar-brand{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -1109,7 +1159,11 @@ iframe[src*="app.netlify.com"],
 
   <main class="container" id="app"></main>
 
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="sidebar-brand" data-tab="catalog" role="button" tabindex="0" aria-label="Mierrot Collectibles home">
+      <span class="sidebar-brand-mark">M</span>
+      <span class="sidebar-brand-copy"><strong>MIERROT</strong><small>COLLECTIBLES</small></span>
+    </div>
     <button class="nav-btn" type="button" data-tab="instock">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>
       <span>In-Stock</span>
