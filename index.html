@@ -880,6 +880,153 @@ html,body { background:#0c0c0e !important; color:#f4f3ef !important; color-schem
 }
 iframe#nl-badge-frame { display:none !important; }
 
+
+/* MIERROT — MINIMAL PRODUCT EXPERIENCE */
+.catalog-page{width:100%;max-width:1180px;margin:0 auto}
+.catalog-heading{align-items:center;margin:8px 0 18px}
+.catalog-heading h2{font-size:clamp(22px,3vw,28px);font-weight:720;letter-spacing:-.04em}
+.catalog-toolbar{display:grid;gap:14px;margin:0 0 20px}
+.toolbar-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toolbar-button{min-height:48px;display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 14px;border:1px solid #35363a;border-radius:10px;background:#151517;color:#eeeae2;font-size:14px;font-weight:650;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.toolbar-button:active{transform:scale(.985);background:#202024}
+.toolbar-icon{color:#d9d5cc;font-size:18px;line-height:1}
+.toolbar-count{min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px;border-radius:50px;background:#35bfc2;color:#071416;font-size:11px;font-weight:800}
+.sort-control{position:relative;min-width:0}
+.sort-control>.toolbar-button{width:100%}
+.sort-menu{display:none;position:absolute;right:0;top:calc(100% + 7px);z-index:15;width:min(260px,90vw);padding:6px;border:1px solid #38393d;border-radius:12px;background:#19191c;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.sort-menu.open{display:grid}
+.sort-menu button{border:0;border-radius:8px;background:transparent;color:#d9d7d1;padding:11px 12px;text-align:left;font-size:13px;cursor:pointer}
+.sort-menu button.selected,.sort-menu button:hover{background:#292a2e;color:#fff}
+.quick-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quick-tabs button{border:1px solid transparent;border-radius:999px;background:#242427;color:#cccac4;padding:7px 12px;font-size:12px;font-weight:650;cursor:pointer}
+.quick-tabs button.active{background:#eeeae2;color:#171719}
+.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.prod-card{position:relative;z-index:0;overflow:visible;border:1px solid #303034;border-radius:15px;background:#18181b;transform:translateZ(0);transition:transform .24s cubic-bezier(.2,.7,.2,1),border-color .22s ease,box-shadow .24s ease}
+.prod-img{position:relative;overflow:hidden;border-radius:14px 14px 0 0;aspect-ratio:4/5;background-color:#202024;background-size:cover;background-position:center}
+.prod-img-placeholder{color:#8f8d88;font-size:12px}
+.prod-tag{z-index:1}
+.tag-sold{background:#454448;color:#f4f1e9}
+.card-actions{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}
+.card-icon-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(18,18,20,.72);color:#f4f1e9;font-size:20px;line-height:1;backdrop-filter:blur(10px);cursor:pointer}
+.card-icon-btn.saved{color:#42c8ca;border-color:rgba(66,200,202,.7)}
+.prod-body{padding:12px}
+.prod-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.prod-series{line-height:1.45}
+.prod-price{margin-top:6px}
+.add-btn{min-height:40px}
+.filter-empty{display:grid;gap:14px;justify-items:center}
+.clear-filters-btn{border:1px solid #45464b;border-radius:8px;background:transparent;color:#e7e4dd;padding:9px 14px;font-size:12px;font-weight:650}
+.wishlist-header-btn.active{color:#39c6c8;border-color:#39c6c8}
+.filter-overlay{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end;background:rgba(0,0,0,.68);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+.filter-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+.filter-panel{width:min(440px,100%);height:100%;display:flex;flex-direction:column;padding:22px;background:#151518;border-left:1px solid #34353a;transform:translateX(24px);transition:transform .24s cubic-bezier(.2,.7,.2,1)}
+.filter-overlay.open .filter-panel{transform:translateX(0)}
+.filter-panel-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #303034}
+.filter-panel-header h2{margin:0;font-size:20px;font-weight:720;letter-spacing:-.03em}
+.filter-panel-header button{width:36px;height:36px;border:1px solid #36373b;border-radius:9px;background:#202024;color:#eeeae2;font-size:16px}
+.filter-panel-content{flex:1;overflow:auto;padding:8px 0 22px}
+.filter-group{padding:17px 0;border-bottom:1px solid #2c2d31}
+.filter-group h4{margin:0 0 12px;color:#eeeae2;font-size:13px;font-weight:700}
+.filter-group h4 span{color:#99979a;font-weight:500}
+.filter-options{display:flex;flex-wrap:wrap;gap:8px}
+.filter-choice{border:1px solid #393a3f;border-radius:999px;background:#1e1e22;color:#c9c7c1;padding:8px 12px;font-size:12px;cursor:pointer}
+.filter-choice.selected{border-color:#42c4c6;background:rgba(44,174,177,.13);color:#71dadd}
+.filter-price-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filter-price-fields label{display:grid;gap:7px;color:#a8a6a0;font-size:11px}
+.filter-price-fields input{width:100%;min-width:0;border:1px solid #393a3f;border-radius:8px;background:#1e1e22;color:#f2f0e9;padding:11px;font-size:13px}
+.filter-check{display:flex;align-items:center;gap:10px;color:#d6d3cd;font-size:13px}
+.filter-check input{accent-color:#3fc2c4;width:17px;height:17px}
+.filter-panel-footer{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;padding-top:14px;border-top:1px solid #303034}
+.filter-panel-footer button{min-height:46px;border-radius:9px}
+.filter-panel-footer #filterClearBtn{border:1px solid #393a3f;background:#202024;color:#e4e1da;font-size:13px;font-weight:650}
+.filter-panel-footer .btn-white{background:#eeeae2!important;color:#171719!important}
+.gallery-zoom-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:34px;background:rgba(0,0,0,.96);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.gallery-zoom-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+.gallery-zoom-overlay img{max-width:100%;max-height:100%;object-fit:contain}
+.gallery-zoom-overlay button{position:absolute;top:18px;right:18px;width:42px;height:42px;border:1px solid #44454a;border-radius:50%;background:#1c1c20;color:#fff;font-size:18px}
+.product-page{max-width:1240px;margin:0 auto;padding:4px 0 34px}
+.product-page-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.product-back-btn{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:#c9c7c1;padding:8px 0;font-size:13px;font-weight:650;cursor:pointer}
+.product-back-btn span{font-size:20px}
+.product-top-actions{display:flex;gap:8px}
+.product-icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid #34353a;border-radius:50%;background:#19191d;color:#f1eee7;font-size:19px}
+.product-icon-btn.saved,.product-wishlist-btn.saved{color:#48c8ca;border-color:#3ebfc2}
+.product-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,.9fr);align-items:start;gap:34px}
+.product-gallery{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+.product-gallery:not(.has-thumbs){grid-template-columns:minmax(0,1fr)}
+.product-thumbnails{display:flex;flex-direction:column;gap:9px;max-height:min(74vh,760px);overflow:auto;padding:2px 3px 2px 1px;scrollbar-width:thin}
+.product-thumb{flex:0 0 auto;width:68px;aspect-ratio:4/5;overflow:hidden;padding:0;border:1px solid #36373c;border-radius:8px;background:#202024;opacity:.7;cursor:pointer}
+.product-thumb.active{border-color:#48c8ca;opacity:1;box-shadow:0 0 0 1px rgba(72,200,202,.25)}
+.product-thumb img{width:100%;height:100%;display:block;object-fit:contain}
+.product-stage{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/5;max-height:min(76vh,820px);overflow:hidden;border:1px solid #303034;border-radius:14px;background:#18181b;touch-action:pan-y}
+.product-main-image{width:100%;height:100%;display:block;object-fit:contain;cursor:zoom-in}
+.product-no-photo{color:#96949a;font-size:13px}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(10,10,12,.65);color:#fff;font-size:23px;line-height:1}
+.gallery-prev{left:10px}.gallery-next{right:10px}
+.gallery-zoom-btn{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(10,10,12,.65);color:#fff;font-size:18px}
+.gallery-count{position:absolute;left:10px;bottom:10px;border-radius:20px;background:rgba(10,10,12,.7);color:#eee;padding:5px 9px;font-size:10px}
+.product-info{min-width:0;padding:6px 0 20px}
+.product-status-row{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.product-status{border-radius:5px;background:#232427;color:#e8e5dc;padding:6px 9px;font-size:10px;font-weight:800;letter-spacing:.08em}
+.product-status.instock{background:rgba(40,155,99,.15);color:#68d49a}
+.product-status.preorder{background:rgba(58,179,184,.14);color:#74d5d7}
+.product-status.soldout{background:#333237;color:#bbb8bc}
+.product-category-label{color:#a09ea0;font-size:11px}
+.product-info h1{margin:0 0 8px;color:#f3f1eb;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.045em;font-weight:760}
+.product-meta{color:#a5a3a0;font-size:13px;line-height:1.5}
+.product-detail-price{margin-top:20px;color:#f0eee8;font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.035em}
+.product-availability{margin-top:8px;color:#6bd39b;font-size:13px}
+.product-availability.unavailable{color:#a5a2a1}
+.product-deadline{margin-top:8px;color:#b9b5ad;font-size:12px}
+.product-quantity-row{display:flex;align-items:center;justify-content:space-between;max-width:260px;margin:24px 0;color:#c9c6bf;font-size:13px}
+.product-quantity-row select{min-width:76px;padding:9px 12px;border:1px solid #3b3c41;border-radius:8px;background:#1c1c20;color:#f1eee8}
+.product-detail-actions{display:flex;gap:9px;margin:18px 0 28px}
+.product-add-btn{flex:1;min-height:48px;border-radius:9px!important}
+.product-wishlist-btn{min-width:118px;padding:0 14px;border:1px solid #414248;border-radius:9px;background:#1e1e22;color:#e9e6df;font-size:12px;font-weight:650}
+.product-specs,.product-description{margin-top:26px;padding-top:22px;border-top:1px solid #303034}
+.product-specs h2,.product-description h2{margin:0 0 14px;color:#e9e6df;font-size:16px;font-weight:700}
+.product-specs dl{margin:0}
+.product-specs dl>div{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1fr);gap:18px;padding:12px 0;border-bottom:1px solid #292a2e;font-size:13px}
+.product-specs dt{color:#9d9b98}.product-specs dd{margin:0;color:#e9e6df;text-align:right;overflow-wrap:anywhere}
+.product-description p{color:#b0ada7;font-size:13px;line-height:1.7;white-space:normal}
+.mobile-purchase-bar{display:none}
+body.product-open .bottom-nav{display:none}
+body.product-open{padding-bottom:0}
+@media(min-width:760px){.container{max-width:1180px}.product-info{position:sticky;top:92px}.product-page{padding-top:8px}}
+@media(max-width:759px){
+  .container{padding-left:14px;padding-right:14px}
+  .toolbar-button{min-height:44px;padding:9px 8px;font-size:12px;gap:5px}
+  .catalog-toolbar{gap:12px}.prod-grid{gap:10px}.prod-body{padding:10px}
+  .prod-name{font-size:12px}.prod-series{font-size:10px}.prod-price{font-size:12px}
+  .add-btn{font-size:11px;padding:9px 7px}
+  .product-page{padding:0 0 100px}.product-page-top{margin-bottom:13px}
+  .product-layout{display:flex;flex-direction:column;gap:22px}
+  .product-gallery{display:flex;flex-direction:column;gap:10px;width:100%}
+  .product-thumbnails{order:2;width:100%;max-height:none;flex-direction:row;overflow-x:auto;padding:2px 0 5px}
+  .product-thumb{width:62px}.product-stage{aspect-ratio:4/5;max-height:66vh;border-radius:12px}
+  .product-info{width:100%;padding:0}.product-info h1{font-size:26px}
+  .product-detail-actions{margin-bottom:20px}.product-specs dl>div{grid-template-columns:1fr 1fr}
+  .mobile-purchase-bar{position:fixed;z-index:35;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 15px calc(11px + env(safe-area-inset-bottom));border-top:1px solid #303034;background:rgba(18,18,20,.97);backdrop-filter:blur(16px)}
+  .mobile-purchase-bar>div{display:grid;gap:3px}.mobile-purchase-bar span{color:#99979a;font-size:10px}
+  .mobile-purchase-bar strong{color:#f0eee8;font-size:15px}
+  .mobile-purchase-bar .btn-white{width:auto;min-width:142px;min-height:43px;border-radius:8px!important;padding:10px 16px}
+  .filter-overlay{align-items:flex-end;justify-content:center}
+  .filter-panel{width:100%;height:min(84vh,760px);border:1px solid #37383d;border-bottom:0;border-radius:20px 20px 0 0;padding:18px 16px calc(15px + env(safe-area-inset-bottom));transform:translateY(24px)}
+  .filter-overlay.open .filter-panel{transform:translateY(0)}.gallery-zoom-overlay{padding:18px}
+}
+@media(hover:hover) and (pointer:fine){
+  .prod-card:hover{z-index:4;transform:scale(1.025);border-color:#3fc3c6;box-shadow:0 0 0 1px rgba(63,195,198,.55),0 0 18px rgba(63,195,198,.18)}
+  .card-icon-btn:hover,.product-icon-btn:hover{border-color:#48c8ca;color:#72dadd}
+  .toolbar-button:hover{border-color:#56585e;background:#202024}
+}
+@media(hover:none){
+  .prod-card:active{z-index:4;transform:scale(1.018);border-color:#3fc3c6;box-shadow:0 0 0 1px rgba(63,195,198,.55),0 0 16px rgba(63,195,198,.17)}
+}
+@media(prefers-reduced-motion:reduce){
+  .prod-card,.toolbar-button,.filter-panel,.gallery-zoom-overlay,.product-thumb{transition:none!important}
+  .prod-card:hover,.prod-card:active{transform:none!important;box-shadow:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -888,6 +1035,10 @@ iframe#nl-badge-frame { display:none !important; }
     <div class="header-actions">
       <button class="icon-btn" id="searchBtn" type="button" aria-label="Search">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn wishlist-header-btn" id="wishlistBtn" type="button" data-tab="wishlist" aria-label="Wishlist">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>
+        <span class="badge hidden" id="wishlistBadge">0</span>
       </button>
       <button class="icon-btn" id="cartBtn" type="button" aria-label="Cart">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -1034,6 +1185,15 @@ iframe#nl-badge-frame { display:none !important; }
       tab: 'catalog',
       returnTab: 'catalog',
       search: '',
+      sort: 'newest',
+      filters: { brands: [], series: [], types: [], availability: [], minPrice: '', maxPrice: '', closingSoon: false },
+      filterDraft: null,
+      filterMode: 'catalog',
+      wishlist: Array.isArray(readStorage('bebop_wishlist', [])) ? readStorage('bebop_wishlist', []) : [],
+      currentProductId: null,
+      productReturnTab: 'catalog',
+      productScrollY: 0,
+      galleryIndex: 0,
       orderFilter: 'ALL',
       payment: 'KBZPay',
       cart: Array.isArray(readStorage('bebop_cart', [])) ? readStorage('bebop_cart', []) : [],
@@ -1119,6 +1279,7 @@ iframe#nl-badge-frame { display:none !important; }
         localStorage.setItem(ownKey('bebop_cart'), JSON.stringify(state.cart));
         localStorage.setItem(ownKey('bebop_orders'), JSON.stringify(state.orders));
         localStorage.setItem(ownKey('bebop_profile'), JSON.stringify(state.profile));
+        localStorage.setItem(ownKey('bebop_wishlist'), JSON.stringify(state.wishlist));
       } catch (_) {}
       updateBadge();
     }
@@ -1134,6 +1295,11 @@ iframe#nl-badge-frame { display:none !important; }
         void badge.offsetWidth;
         badge.classList.add('pop');
       }
+      const wishlistBadge = document.getElementById('wishlistBadge');
+      if (wishlistBadge) {
+        wishlistBadge.textContent = state.wishlist.length;
+        wishlistBadge.classList.toggle('hidden', state.wishlist.length === 0);
+      }
     }
 
     function switchTab(tab, focusSearchInput = false) {
@@ -1145,16 +1311,21 @@ iframe#nl-badge-frame { display:none !important; }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function addToCart(id) {
+    function addToCart(id, quantity = 1) {
       haptic('medium');
-      const existing = state.cart.find((i) => i.id === id);
-      const left = PRODUCTS.find((p) => p.id === id)?.quantity;
-      if (PRODUCTS.find((p) => p.id === id)?.closed) return showToast('Pre-order closed');
-      if (left != null && (existing?.qty || 0) >= left) return showToast('No more left');
-      if (existing) existing.qty += 1;
-      else state.cart.push({ id, qty: 1 });
+      const amount = Math.max(1, Math.floor(Number(quantity) || 1));
+      const product = PRODUCTS.find((p) => String(p.id) === String(id));
+      if (!product) return showToast('Figure not found');
+      if (product.closed) return showToast('Pre-order closed');
+      if (product.status === 'soldout' || (product.quantity != null && Number(product.quantity) <= 0)) return showToast('Sold out');
+      const existing = state.cart.find((i) => String(i.id) === String(id));
+      const alreadyInCart = Number(existing?.qty || 0);
+      const left = product.quantity == null ? null : Number(product.quantity);
+      if (left != null && alreadyInCart + amount > left) return showToast('Only ' + Math.max(0, left - alreadyInCart) + ' left');
+      if (existing) existing.qty += amount;
+      else state.cart.push({ id: product.id, qty: amount });
       save();
-      showToast('Added to cart');
+      showToast(amount === 1 ? 'Added to cart' : amount + ' added to cart');
     }
 
     function changeQty(id, delta) {
@@ -1213,77 +1384,287 @@ iframe#nl-badge-frame { display:none !important; }
       document.getElementById('pickerOverlay').classList.remove('open');
     }
 
-    function renderProductCard(p) {
-      const safeUrl = /^(https?:\/\/|(?!\/\/)[^:]+$)/i.test(p.image || '') ? esc(p.image.replace(/'/g, '%27')) : '';
-      const bg = safeUrl ? `background-image:url('${safeUrl}')` : '';
-      return `
-        <div class="prod-card" data-view="${esc(p.id)}">
-          <div class="prod-img" style="${bg}">
-            <span class="prod-tag ${p.status === 'preorder' ? 'tag-pre' : 'tag-stock'}">${p.status === 'soldout' ? 'SOLD OUT' : p.status === 'preorder' ? 'PRE-ORDER' : 'IN-STOCK'}</span>
-            ${safeUrl ? '' : 'No Photo'}
-          </div>
-          <div class="prod-body">
-            <div class="prod-name">${esc(p.name)}</div>
-            <div class="prod-series">${esc(p.series)}</div>
-            <div class="prod-price">${fmtMMK(p.price)}${p.quantity > 0 ? `<div class="prod-series">${p.quantity <= 3 ? 'Only ' : ''}${p.quantity} left</div>` : ''}</div>
-            <button class="add-btn" type="button" data-add-id="${esc(p.id)}" ${p.status === 'soldout' || p.quantity === 0 ? 'disabled>Sold Out' : p.closed ? 'disabled>Closed' : '>+ Add to Cart'}</button>
-          </div>
-        </div>
-      `;
+    function productDetails(p) {
+      return p && p.details && typeof p.details === 'object' ? p.details : {};
     }
-
+    function productBrand(p) {
+      const d = productDetails(p);
+      return String(d['Brand / Studio'] || d.Brand || d.Manufacturer || p.brand || p.manufacturer || '').trim();
+    }
+    function productSeries(p) {
+      const d = productDetails(p);
+      return String(p.series || d.From || '').trim();
+    }
+    function productType(p) {
+      const d = productDetails(p);
+      return String(d.Type || p.type || p.figure_type || p.category || '').trim();
+    }
+    function productAvailability(p) {
+      if (p.status === 'soldout' || (p.quantity != null && Number(p.quantity) <= 0)) return 'soldout';
+      return p.status === 'preorder' ? 'preorder' : 'instock';
+    }
+    function productsForMode(mode) {
+      if (mode === 'wishlist') {
+        const saved = new Set(state.wishlist.map(String));
+        return PRODUCTS.filter((p) => saved.has(String(p.id)));
+      }
+      if (mode === 'instock' || mode === 'preorder') return PRODUCTS.filter((p) => p.status === mode);
+      return PRODUCTS.slice();
+    }
+    function isClosingSoon(p) {
+      if (!p.deadline) return false;
+      const due = new Date(String(p.deadline) + 'T23:59:59');
+      const days = (due.getTime() - Date.now()) / 86400000;
+      return Number.isFinite(days) && days >= 0 && days <= 7;
+    }
+    function activeFilterCount(filters = state.filters) {
+      return filters.brands.length + filters.series.length + filters.types.length + filters.availability.length +
+        (filters.minPrice !== '' ? 1 : 0) + (filters.maxPrice !== '' ? 1 : 0) + (filters.closingSoon ? 1 : 0);
+    }
+    function getFilterOptions(mode = 'catalog') {
+      const base = productsForMode(mode);
+      const unique = (getter) => [...new Set(base.map(getter).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      return { brands: unique(productBrand), series: unique(productSeries), types: unique(productType) };
+    }
+    function getVisibleProducts(mode = 'catalog') {
+      const filters = state.filters;
+      const query = String(state.search || '').trim().toLowerCase();
+      let list = productsForMode(mode).filter((p) => {
+        const text = [p.name || '', productSeries(p), productBrand(p), productType(p)].join(' ').toLowerCase();
+        if (query && !text.includes(query)) return false;
+        if (filters.brands.length && !filters.brands.includes(productBrand(p))) return false;
+        if (filters.series.length && !filters.series.includes(productSeries(p))) return false;
+        if (filters.types.length && !filters.types.includes(productType(p))) return false;
+        if (mode === 'catalog' && filters.availability.length && !filters.availability.includes(productAvailability(p))) return false;
+        const price = Number(p.price || 0);
+        if (filters.minPrice !== '' && price < Number(filters.minPrice)) return false;
+        if (filters.maxPrice !== '' && price > Number(filters.maxPrice)) return false;
+        if (mode === 'preorder' && filters.closingSoon && !isClosingSoon(p)) return false;
+        return true;
+      });
+      if (state.sort === 'price-asc') list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      else if (state.sort === 'price-desc') list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      else if (state.sort === 'name-asc') list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+      else if (state.sort === 'newest') list.sort((a, b) => (Date.parse(b.created_at || '') || 0) - (Date.parse(a.created_at || '') || 0));
+      return list;
+    }
+    function renderFilterGroup(title, key, values, selected, labels) {
+      if (!values.length) return '';
+      return '<section class="filter-group"><h4>' + title + '</h4><div class="filter-options">' +
+        values.map((value) => '<button type="button" class="filter-choice ' + (selected.includes(value) ? 'selected' : '') +
+          '" data-filter-key="' + key + '" data-filter-choice="' + esc(value) + '" aria-pressed="' + selected.includes(value) + '">' +
+          esc(labels && labels[value] ? labels[value] : value) + '</button>').join('') +
+        '</div></section>';
+    }
+    function renderFilterPanelContent() {
+      const d = state.filterDraft || state.filters;
+      const options = getFilterOptions(state.filterMode);
+      const availabilityLabels = { instock: 'In-Stock', preorder: 'Pre-Order', soldout: 'Sold Out' };
+      let html = renderFilterGroup('Manufacturer / Figure Brand', 'brands', options.brands, d.brands) +
+        renderFilterGroup('Anime / Series', 'series', options.series, d.series) +
+        renderFilterGroup('Figure Type', 'types', options.types, d.types);
+      if (state.filterMode === 'catalog') html += renderFilterGroup('Availability', 'availability', ['instock','preorder','soldout'], d.availability, availabilityLabels);
+      html += '<section class="filter-group"><h4>Price range <span>(MMK)</span></h4><div class="filter-price-fields">' +
+        '<label>Minimum<input id="filterMinPrice" inputmode="numeric" type="number" min="0" placeholder="No minimum" value="' + esc(d.minPrice) + '"></label>' +
+        '<label>Maximum<input id="filterMaxPrice" inputmode="numeric" type="number" min="0" placeholder="No maximum" value="' + esc(d.maxPrice) + '"></label></div></section>';
+      if (state.filterMode === 'preorder') html += '<section class="filter-group"><label class="filter-check"><input id="filterClosingSoon" type="checkbox" ' + (d.closingSoon ? 'checked' : '') + '><span>Closing within 7 days</span></label></section>';
+      return html || '<p class="filter-no-options">No filter options are available yet.</p>';
+    }
+    function openFilterPanel() {
+      state.filterMode = state.tab === 'instock' || state.tab === 'preorder' ? state.tab : 'catalog';
+      state.filterDraft = {
+        brands: [...state.filters.brands], series: [...state.filters.series], types: [...state.filters.types],
+        availability: [...state.filters.availability], minPrice: state.filters.minPrice,
+        maxPrice: state.filters.maxPrice, closingSoon: state.filters.closingSoon
+      };
+      document.getElementById('filterPanelContent').innerHTML = renderFilterPanelContent();
+      document.getElementById('filterOverlay').classList.add('open');
+      document.getElementById('filterOverlay').setAttribute('aria-hidden', 'false');
+    }
+    function closeFilterPanel() {
+      const overlay = document.getElementById('filterOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      state.filterDraft = null;
+    }
+    function toggleWishlist(id) {
+      const index = state.wishlist.findIndex((item) => String(item) === String(id));
+      if (index >= 0) state.wishlist.splice(index, 1); else state.wishlist.push(id);
+      save();
+      render(false, true);
+      showToast(index >= 0 ? 'Removed from wishlist' : 'Saved to wishlist');
+    }
+    async function shareProduct(id) {
+      const p = PRODUCTS.find((item) => String(item.id) === String(id));
+      if (!p) return;
+      const shareText = p.name + ' · ' + fmtMMK(p.price) + ' — Mierrot Collectibles';
+      try {
+        if (navigator.share) await navigator.share({ title: p.name, text: shareText, url: window.location.href });
+        else if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareText + '\n' + window.location.href);
+          showToast('Product details copied');
+        } else showToast(shareText);
+      } catch (error) { if (error?.name !== 'AbortError') showToast('Could not share this product'); }
+    }
+    function openProduct(id) {
+      const p = PRODUCTS.find((item) => String(item.id) === String(id));
+      if (!p) return;
+      state.productReturnTab = state.tab === 'product' ? state.productReturnTab : state.tab;
+      state.productScrollY = window.scrollY || 0;
+      state.currentProductId = p.id;
+      state.galleryIndex = 0;
+      state.tab = 'product';
+      render(false, true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    function backFromProduct() {
+      state.tab = state.productReturnTab || 'catalog';
+      render(false, true);
+      window.scrollTo({ top: state.productScrollY || 0, behavior: 'instant' });
+    }
+    function setGalleryIndex(index) {
+      const p = PRODUCTS.find((item) => String(item.id) === String(state.currentProductId));
+      const photos = p ? (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []) : [];
+      if (!photos.length) return;
+      state.galleryIndex = (index + photos.length) % photos.length;
+      render();
+    }
+    function openGalleryZoom() {
+      const p = PRODUCTS.find((item) => String(item.id) === String(state.currentProductId));
+      const photos = p ? (Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : []) : [];
+      if (!photos[state.galleryIndex]) return;
+      document.getElementById('galleryZoomImage').src = photos[state.galleryIndex];
+      document.getElementById('galleryZoomOverlay').classList.add('open');
+      document.getElementById('galleryZoomOverlay').setAttribute('aria-hidden', 'false');
+    }
+    function closeGalleryZoom() {
+      const overlay = document.getElementById('galleryZoomOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.getElementById('galleryZoomImage').removeAttribute('src');
+    }
+    function renderCatalogToolbar(mode) {
+      const labels = { newest: 'Newest', featured: 'Featured', 'price-asc': 'Price: Low to High', 'price-desc': 'Price: High to Low', 'name-asc': 'Name: A–Z' };
+      const sortLabel = labels[state.sort] || 'Newest';
+      const tabs = [['catalog','All'], ['instock','In-Stock'], ['preorder','Pre-Order']];
+      return '<div class="catalog-toolbar"><div class="toolbar-actions">' +
+        '<button class="toolbar-button" id="filterBtn" type="button"><span class="toolbar-icon">☷</span> Filter' +
+        (activeFilterCount() ? '<span class="toolbar-count">' + activeFilterCount() + '</span>' : '') + '</button>' +
+        '<div class="sort-control"><button class="toolbar-button" id="sortToggle" type="button"><span class="toolbar-icon">↕</span> Sort: ' + esc(sortLabel) + '</button>' +
+        '<div class="sort-menu" id="sortMenu">' +
+        [['newest','Newest'],['featured','Featured'],['price-asc','Price: Low to High'],['price-desc','Price: High to Low'],['name-asc','Name: A–Z']].map(([value, label]) =>
+          '<button type="button" data-sort-value="' + value + '" class="' + (state.sort === value ? 'selected' : '') + '">' + label + '</button>').join('') +
+        '</div></div></div><div class="quick-tabs">' +
+        tabs.map(([tab, label]) => '<button type="button" data-tab="' + tab + '" class="' + (mode === tab ? 'active' : '') + '">' + label + '</button>').join('') +
+        '</div></div>';
+    }
+    function renderNoProducts(message) {
+      return '<div class="empty filter-empty"><p>' + esc(message || 'No figures match your filters.') + '</p><button type="button" class="clear-filters-btn" id="clearAllFilters">Clear filters</button></div>';
+    }
+    function renderProductCard(p) {
+      const cover = Array.isArray(p.images) && p.images.length ? p.images[0] : p.image;
+      const safeUrl = /^(https?:\/\/|(?!\/\/)[^:]+$)/i.test(cover || '') ? esc(String(cover).replace(/'/g, '%27')) : '';
+      const bg = safeUrl ? 'background-image:url(&quot;' + safeUrl + '&quot;)' : '';
+      const saved = state.wishlist.some((id) => String(id) === String(p.id));
+      const brand = productBrand(p), series = productSeries(p);
+      const availability = productAvailability(p), sold = availability === 'soldout' || p.closed;
+      return '<article class="prod-card" data-view="' + esc(p.id) + '" tabindex="0" aria-label="View ' + esc(p.name) + '">' +
+        '<div class="prod-img" style="' + bg + '"><span class="prod-tag ' + (availability === 'preorder' ? 'tag-pre' : availability === 'soldout' ? 'tag-sold' : 'tag-stock') + '">' +
+        (availability === 'soldout' ? 'SOLD OUT' : availability === 'preorder' ? 'PRE-ORDER' : 'IN-STOCK') + '</span>' +
+        '<div class="card-actions"><button class="card-icon-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '" aria-label="Add to wishlist">' + (saved ? '♥' : '♡') + '</button>' +
+        '<button class="card-icon-btn" type="button" data-share-id="' + esc(p.id) + '" aria-label="Share product">↗</button></div>' +
+        (safeUrl ? '' : '<span class="prod-img-placeholder">No Photo</span>') + '</div>' +
+        '<div class="prod-body"><div class="prod-name">' + esc(p.name) + '</div><div class="prod-series">' +
+        esc([brand, series].filter(Boolean).join(' · ') || 'Collectible Figure') + '</div><div class="prod-price">' + fmtMMK(p.price) +
+        (p.quantity > 0 && p.quantity <= 3 ? '<div class="prod-series">Only ' + Number(p.quantity) + ' left</div>' : '') +
+        '</div><button class="add-btn" type="button" data-add-id="' + esc(p.id) + '" ' + (sold ? 'disabled' : '') + '>' +
+        (availability === 'soldout' ? 'Sold Out' : p.closed ? 'Closed' : '+ Add to Cart') + '</button></div></article>';
+    }
     function renderProductsOnly() {
-      const q = state.search.trim().toLowerCase();
-      const filtered = PRODUCTS.filter((p) => !q || p.name.toLowerCase().includes(q) || p.series.toLowerCase().includes(q));
-      const countEl = document.getElementById('featuredCount');
-      const gridEl = document.getElementById('featuredGrid');
-      if (countEl) countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
-      if (gridEl) {
-        gridEl.innerHTML = filtered.length
-          ? `<div class="prod-grid">${filtered.map(renderProductCard).join('')}</div>`
-          : `<div class="empty"><p>${loadMsg || `No figures match "${esc(state.search)}"`}</p></div>`;
+      if (state.tab === 'catalog') {
+        const list = getVisibleProducts('catalog'), count = document.getElementById('featuredCount'), grid = document.getElementById('featuredGrid');
+        if (count) count.textContent = list.length + (list.length === 1 ? ' figure' : ' figures');
+        if (grid) grid.innerHTML = list.length ? '<div class="prod-grid">' + list.map(renderProductCard).join('') + '</div>' : renderNoProducts();
+      } else if (state.tab === 'instock' || state.tab === 'preorder') {
+        const list = getVisibleProducts(state.tab), count = document.getElementById('stockCount'), grid = document.getElementById('stockGrid');
+        if (count) count.textContent = list.length + (list.length === 1 ? ' figure' : ' figures');
+        if (grid) grid.innerHTML = list.length ? '<div class="prod-grid">' + list.map(renderProductCard).join('') + '</div>' : renderNoProducts();
       }
     }
-
     function renderCatalog() {
-      const q = state.search.trim().toLowerCase();
-      const filtered = PRODUCTS.filter((p) => !q || p.name.toLowerCase().includes(q) || p.series.toLowerCase().includes(q));
-      const inCount = PRODUCTS.filter((p) => p.status === 'instock').length;
-      const preCount = PRODUCTS.filter((p) => p.status === 'preorder').length;
-      return `
-        <div class="hero">
-          <span class="pill-outline">Pre-orders & In-Stock Figures</span>
-          <h1>Mierrot Collectibles</h1>
-          <p>Pre-order upcoming anime figure releases or shop figures that are in stock.</p>
-          <div class="terms">No COD · Prepaid via KBZPay only · ${esc(TERMS_TEXT)}</div>
-          <button class="btn-white" type="button" data-tab="preorder">Shop now ›</button>
-        </div>
-        <div class="search-wrap">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="searchInput" class="search-input" type="text" value="${esc(state.search)}" placeholder="Search by character or series">
-        </div>
-        <div class="page-head"><h2>Categories</h2></div>
-        <div class="cat-grid">
-          <div class="cat-card" data-tab="instock">
-            <div class="cat-top"><div class="cat-icon">○</div><span>›</span></div>
-            <h3>In-Stock</h3><span>${inCount} ${inCount === 1 ? 'item' : 'items'}</span>
-          </div>
-          <div class="cat-card" data-tab="preorder">
-            <div class="cat-top"><div class="cat-icon">□</div><span>›</span></div>
-            <h3>Pre-Order</h3><span>${preCount} ${preCount === 1 ? 'item' : 'items'}</span>
-          </div>
-        </div>
-        <div class="page-head"><h2>Featured</h2><span id="featuredCount">${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}</span></div>
-        <div id="featuredGrid">${filtered.length ? `<div class="prod-grid">${filtered.map(renderProductCard).join('')}</div>` : `<div class="empty"><p>${loadMsg || `No figures match "${esc(state.search)}"`}</p></div>`}</div>
-      `;
+      const list = getVisibleProducts('catalog');
+      return '<section class="catalog-page"><div class="page-head catalog-heading"><h2>Catalog</h2><span id="featuredCount">' +
+        list.length + (list.length === 1 ? ' figure' : ' figures') + '</span></div>' +
+        '<div class="search-wrap"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input id="searchInput" class="search-input" type="text" value="' + esc(state.search) + '" placeholder="Search figures, anime or manufacturer"></div>' +
+        renderCatalogToolbar('catalog') + '<div id="featuredGrid">' +
+        (list.length ? '<div class="prod-grid">' + list.map(renderProductCard).join('') + '</div>' : renderNoProducts()) + '</div></section>';
     }
-
     function renderStockTab(status, title) {
-      const items = PRODUCTS.filter((p) => p.status === status);
-      return `
-        <div class="page-head"><h2>${esc(title)}</h2><span>${items.length} ${items.length === 1 ? 'figure' : 'figures'}</span></div>
-        ${items.length ? `<div class="prod-grid">${items.map(renderProductCard).join('')}</div>` : `<div class="empty"><p>No ${esc(title.toLowerCase())} figures right now.</p></div>`}
-      `;
+      const list = getVisibleProducts(status);
+      return '<section class="catalog-page"><div class="page-head catalog-heading"><h2>' + esc(title) + '</h2><span id="stockCount">' +
+        list.length + (list.length === 1 ? ' figure' : ' figures') + '</span></div>' +
+        '<div class="search-wrap"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input id="searchInput" class="search-input" type="text" value="' + esc(state.search) + '" placeholder="Search figures, anime or manufacturer"></div>' +
+        renderCatalogToolbar(status) + '<div id="stockGrid">' +
+        (list.length ? '<div class="prod-grid">' + list.map(renderProductCard).join('') + '</div>' : renderNoProducts('No ' + title.toLowerCase() + ' figures match your filters.')) +
+        '</div></section>';
+    }
+    function renderWishlist() {
+      const list = getVisibleProducts('wishlist');
+      return '<section class="catalog-page"><div class="page-head catalog-heading"><h2>Wishlist</h2><span>' +
+        list.length + (list.length === 1 ? ' saved figure' : ' saved figures') + '</span></div>' +
+        (list.length ? '<div class="prod-grid">' + list.map(renderProductCard).join('') + '</div>' :
+        '<div class="empty"><p>Your wishlist is empty.</p><span>Save figures with the heart icon to find them here.</span></div>') + '</section>';
+    }
+    function renderProductDetail() {
+      const p = PRODUCTS.find((item) => String(item.id) === String(state.currentProductId));
+      if (!p) return '<div class="empty"><p>This figure is no longer available.</p><button class="btn-white" id="productBackBtn" type="button">Back to shop</button></div>';
+      const raw = Array.isArray(p.images) && p.images.length ? p.images : p.image ? [p.image] : [];
+      const photos = raw.filter((url) => typeof url === 'string' && /^(https?:\/\/|(?!\/\/)[^:]+$)/i.test(url));
+      const index = Math.min(state.galleryIndex, Math.max(photos.length - 1, 0));
+      const details = productDetails(p);
+      const rows = Object.entries(details).filter((pair) => pair[1] !== null && pair[1] !== undefined && String(pair[1]).trim() !== '');
+      const brand = productBrand(p), series = productSeries(p), type = productType(p);
+      const availability = productAvailability(p), sold = availability === 'soldout' || p.closed;
+      const saved = state.wishlist.some((id) => String(id) === String(p.id));
+      const maxQty = p.quantity != null && Number(p.quantity) > 0 ? Math.min(10, Number(p.quantity)) : 10;
+      const statusText = availability === 'soldout' ? 'Sold Out' : p.closed ? 'Pre-Order Closed' :
+        availability === 'preorder' ? 'Pre-Order Open' : p.quantity != null ? Number(p.quantity) + ' available' : 'Available now';
+      const metadata = [brand, series, type].filter(Boolean).join(' · ');
+      const thumbHtml = photos.length > 1 ? '<div class="product-thumbnails" aria-label="Product photos">' +
+        photos.map((url, i) => '<button type="button" class="product-thumb ' + (i === index ? 'active' : '') +
+          '" data-gallery-index="' + i + '" aria-label="Show photo ' + (i + 1) + '"><img src="' + esc(url) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '';
+      const mainPhoto = photos[index] ? '<img src="' + esc(photos[index]) + '" alt="' + esc(p.name) + '" class="product-main-image" data-gallery-zoom>' :
+        '<div class="product-no-photo">No product photos available</div>';
+      const specs = rows.length ? '<section class="product-specs"><h2>Specifications</h2><dl>' +
+        rows.map((pair) => '<div><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>').join('') + '</dl></section>' : '';
+      const description = p.description ? '<section class="product-description"><h2>Description</h2><p>' + esc(p.description).replace(/\n/g, '<br>') + '</p></section>' : '';
+      const qty = !sold ? '<div class="product-quantity-row"><label for="productQty">Quantity</label><select id="productQty">' +
+        Array.from({ length: maxQty }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join('') + '</select></div>' : '';
+      return '<section class="product-page"><div class="product-page-top"><button class="product-back-btn" id="productBackBtn" type="button"><span>←</span> Back</button>' +
+        '<div class="product-top-actions"><button class="product-icon-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '">' + (saved ? '♥' : '♡') + '</button>' +
+        '<button class="product-icon-btn" type="button" data-share-id="' + esc(p.id) + '">↗</button></div></div>' +
+        '<div class="product-layout"><div class="product-gallery ' + (photos.length > 1 ? 'has-thumbs' : '') + '">' + thumbHtml +
+        '<div class="product-stage" id="productStage">' + mainPhoto +
+        (photos.length > 1 ? '<button class="gallery-arrow gallery-prev" type="button" data-gallery-step="-1" aria-label="Previous photo">‹</button><button class="gallery-arrow gallery-next" type="button" data-gallery-step="1" aria-label="Next photo">›</button>' : '') +
+        (photos.length ? '<button class="gallery-zoom-btn" type="button" data-gallery-zoom aria-label="View fullscreen">⤢</button>' : '') +
+        (photos.length > 1 ? '<span class="gallery-count">' + (index + 1) + ' / ' + photos.length + '</span>' : '') + '</div></div>' +
+        '<div class="product-info"><div class="product-status-row"><span class="product-status ' + availability + '">' +
+        (availability === 'soldout' ? 'SOLD OUT' : availability === 'preorder' ? 'PRE-ORDER' : 'IN-STOCK') + '</span>' +
+        (p.category ? '<span class="product-category-label">' + esc(p.category) + '</span>' : '') + '</div>' +
+        '<h1>' + esc(p.name) + '</h1>' + (metadata ? '<div class="product-meta">' + esc(metadata) + '</div>' : '') +
+        '<div class="product-detail-price">' + fmtMMK(p.price) + '</div><div class="product-availability ' + (sold ? 'unavailable' : '') + '">' + esc(statusText) +
+        (availability === 'instock' && p.quantity != null && Number(p.quantity) > 0 && Number(p.quantity) <= 3 ? ' · Limited stock' : '') + '</div>' +
+        (availability === 'preorder' && p.deadline ? '<div class="product-deadline">Pre-order deadline: ' + esc(p.deadline) + '</div>' : '') + qty +
+        '<div class="product-detail-actions"><button class="btn-white product-add-btn" type="button" data-detail-add="' + esc(p.id) + '" ' + (sold ? 'disabled' : '') + '>' +
+        (availability === 'soldout' ? 'Sold Out' : p.closed ? 'Pre-Order Closed' : 'Add to Cart') + '</button>' +
+        '<button class="product-wishlist-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '">' + (saved ? '♥ Saved' : '♡ Wishlist') + '</button></div>' +
+        specs + description + '</div></div>' +
+        (!sold ? '<div class="mobile-purchase-bar"><div><span>Price</span><strong>' + fmtMMK(p.price) + '</strong></div><button class="btn-white" type="button" data-detail-add="' + esc(p.id) + '">Add to Cart</button></div>' : '') +
+        '</section>';
     }
 
     function renderOrders() {
@@ -1640,13 +2021,18 @@ iframe#nl-badge-frame { display:none !important; }
       if (state.tab === 'catalog') html = renderCatalog();
       else if (state.tab === 'instock') html = renderStockTab('instock', 'In-Stock');
       else if (state.tab === 'preorder') html = renderStockTab('preorder', 'Pre-Order');
+      else if (state.tab === 'wishlist') html = renderWishlist();
+      else if (state.tab === 'product') html = renderProductDetail();
       else if (state.tab === 'orders') html = renderOrders();
       else if (state.tab === 'profile') html = renderProfile();
       else if (state.tab === 'cart') html = renderCart();
       else if (state.tab === 'checkout') html = renderCheckout();
 
+      document.body.classList.toggle('product-open', state.tab === 'product');
       app.innerHTML = `<div class="${animate ? 'tab-enter' : ''}">${html}</div>`;
-      document.querySelectorAll('.nav-btn').forEach((button) => button.classList.toggle('active', button.dataset.tab === state.tab));
+      const activeTab = state.tab === 'product' ? state.productReturnTab : state.tab;
+      document.querySelectorAll('.nav-btn').forEach((button) => button.classList.toggle('active', button.dataset.tab === activeTab));
+      document.getElementById('wishlistBtn')?.classList.toggle('active', state.tab === 'wishlist');
 
       if (focusSearchInput) {
         const inp = document.getElementById('searchInput');
@@ -1658,6 +2044,52 @@ iframe#nl-badge-frame { display:none !important; }
       const tabEl = e.target.closest('[data-tab]');
       if (tabEl) return switchTab(tabEl.dataset.tab);
 
+      if (e.target.closest('#productBackBtn')) return backFromProduct();
+      if (e.target.closest('#filterBtn')) return openFilterPanel();
+      if (e.target.closest('#closeFilterBtn') || e.target.id === 'filterOverlay') return closeFilterPanel();
+      if (e.target.closest('#filterApplyBtn')) {
+        state.filters = state.filterDraft || state.filters;
+        closeFilterPanel();
+        return render(false, true);
+      }
+      if (e.target.closest('#filterClearBtn') || e.target.closest('#clearAllFilters')) {
+        const clean = { brands: [], series: [], types: [], availability: [], minPrice: '', maxPrice: '', closingSoon: false };
+        if (document.getElementById('filterOverlay').classList.contains('open')) {
+          state.filterDraft = clean;
+          document.getElementById('filterPanelContent').innerHTML = renderFilterPanelContent();
+        } else { state.filters = clean; render(false, true); }
+        return;
+      }
+      const filterChoice = e.target.closest('[data-filter-key][data-filter-choice]');
+      if (filterChoice) {
+        const key = filterChoice.dataset.filterKey, value = filterChoice.dataset.filterChoice;
+        const draft = state.filterDraft;
+        if (draft && draft[key]) {
+          const index = draft[key].indexOf(value);
+          if (index >= 0) draft[key].splice(index, 1); else draft[key].push(value);
+          document.getElementById('filterPanelContent').innerHTML = renderFilterPanelContent();
+        }
+        return;
+      }
+      if (e.target.closest('#sortToggle')) {
+        document.getElementById('sortMenu')?.classList.toggle('open');
+        return;
+      }
+      const sortChoice = e.target.closest('[data-sort-value]');
+      if (sortChoice) { state.sort = sortChoice.dataset.sortValue; return render(false, true); }
+      if (e.target.closest('#galleryZoomClose') || e.target.id === 'galleryZoomOverlay') return closeGalleryZoom();
+      if (e.target.closest('[data-gallery-zoom]')) return openGalleryZoom();
+      const galleryThumb = e.target.closest('[data-gallery-index]');
+      if (galleryThumb) return setGalleryIndex(Number(galleryThumb.dataset.galleryIndex));
+      const galleryStep = e.target.closest('[data-gallery-step]');
+      if (galleryStep) return setGalleryIndex(state.galleryIndex + Number(galleryStep.dataset.galleryStep));
+      const wishlistButton = e.target.closest('[data-wishlist-id]');
+      if (wishlistButton) return toggleWishlist(wishlistButton.dataset.wishlistId);
+      const shareButton = e.target.closest('[data-share-id]');
+      if (shareButton) return shareProduct(shareButton.dataset.shareId);
+      const detailAddButton = e.target.closest('[data-detail-add]');
+      if (detailAddButton) return addToCart(detailAddButton.dataset.detailAdd, Number(document.getElementById('productQty')?.value || 1));
+
       if (e.target.closest('#searchBtn')) return switchTab('catalog', true);
       if (e.target.closest('#cartBtn')) return openCart();
       if (e.target.closest('#closePickerBtn') || e.target.id === 'pickerOverlay') return closePicker();
@@ -1667,6 +2099,9 @@ iframe#nl-badge-frame { display:none !important; }
 
       const qtyBtn = e.target.closest('[data-qty-id]');
       if (qtyBtn) return changeQty(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta));
+
+      const productCard = e.target.closest('[data-view]');
+      if (productCard && !e.target.closest('button,a')) return openProduct(productCard.dataset.view);
 
       const payBtn = e.target.closest('[data-pay]');
       if (payBtn) {
@@ -1770,6 +2205,8 @@ iframe#nl-badge-frame { display:none !important; }
     });
 
     document.addEventListener('input', (e) => {
+      if (e.target.id === 'filterMinPrice' && state.filterDraft) state.filterDraft.minPrice = e.target.value;
+      if (e.target.id === 'filterMaxPrice' && state.filterDraft) state.filterDraft.maxPrice = e.target.value;
       if (e.target.id === 'searchInput') {
         state.search = e.target.value;
         renderProductsOnly();
@@ -1792,6 +2229,27 @@ iframe#nl-badge-frame { display:none !important; }
       if (['nameInput', 'phoneInput', 'townshipInput', 'addressInput'].includes(e.target.id)) {
         save();
         clearCheckoutError();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.id === 'filterClosingSoon' && state.filterDraft) state.filterDraft.closingSoon = e.target.checked;
+    });
+    let galleryTouchStartX = null;
+    document.addEventListener('touchstart', (e) => {
+      if (e.target.closest('#productStage')) galleryTouchStartX = e.changedTouches[0]?.screenX ?? null;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (galleryTouchStartX === null || !e.target.closest('#productStage')) return;
+      const dx = (e.changedTouches[0]?.screenX ?? galleryTouchStartX) - galleryTouchStartX;
+      galleryTouchStartX = null;
+      if (Math.abs(dx) > 40) setGalleryIndex(state.galleryIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeFilterPanel(); closeGalleryZoom(); }
+      if (state.tab === 'product' && !document.getElementById('galleryZoomOverlay').classList.contains('open')) {
+        if (e.key === 'ArrowRight') setGalleryIndex(state.galleryIndex + 1);
+        if (e.key === 'ArrowLeft') setGalleryIndex(state.galleryIndex - 1);
       }
     });
 
@@ -1821,29 +2279,18 @@ iframe#nl-badge-frame { display:none !important; }
     }
     loadProducts();
   </script>
-  <div class="overlay" id="detailOverlay"><div class="sheet" id="detail"></div></div>
-  <script>
-    document.addEventListener('click', (e) => {
-      const overlay = document.getElementById('detailOverlay');
-      if (e.target === overlay || e.target.closest('#closeDetail')) return overlay.classList.remove('open');
-      if (e.target.closest('button')) return;
-      const p = PRODUCTS.find((x) => x.id === e.target.closest('[data-view]')?.dataset.view);
-      if (!p) return;
-      const photos = p.images?.length ? p.images : p.image ? [p.image] : [];
-      const rows = Object.entries(p.details || {});
-      if (p.status === 'preorder' && p.deadline) rows.unshift(['Pre-order deadline', p.deadline]);
-      const sold = p.status === 'soldout' || p.quantity === 0;
-      document.getElementById('detail').innerHTML = `
-        <div class="sheet-head"><h3>${esc(p.name)}</h3><button class="icon-btn" id="closeDetail" type="button" aria-label="Close">✕</button></div>
-        <div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory">${photos.map((u) => `<img src="${esc(u)}" alt="" style="width:100%;flex:none;aspect-ratio:4/5;object-fit:contain;border-radius:18px;scroll-snap-align:start">`).join('')}</div>
-        <p class="prod-series">${esc(p.series)}</p><h3>${fmtMMK(p.price)}</h3>
-        ${p.quantity > 0 ? `<p>${p.quantity <= 3 ? 'Only ' : ''}${p.quantity} left</p>` : ''}
-        ${rows.map(([k, v]) => `<div class="cart-item"><span class="prod-series">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
-        <p style="white-space:pre-line">${esc(p.description)}</p>
-        <button class="btn-white" type="button" data-add-id="${esc(p.id)}" ${sold || p.closed ? 'disabled' : ''}>${sold ? 'Sold Out' : p.closed ? 'Closed' : '+ Add to Cart'}</button>`;
-      overlay.classList.add('open');
-    });
-  </script>
+  
+  <div class="filter-overlay" id="filterOverlay" aria-hidden="true">
+    <section class="filter-panel" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
+      <div class="filter-panel-header"><h2 id="filterTitle">Filter figures</h2><button type="button" id="closeFilterBtn" aria-label="Close filters">✕</button></div>
+      <div class="filter-panel-content" id="filterPanelContent"></div>
+      <div class="filter-panel-footer"><button type="button" id="filterClearBtn">Clear all</button><button type="button" id="filterApplyBtn" class="btn-white">Show results</button></div>
+    </section>
+  </div>
+  <div class="gallery-zoom-overlay" id="galleryZoomOverlay" aria-hidden="true">
+    <button type="button" id="galleryZoomClose" aria-label="Close image">✕</button>
+    <img id="galleryZoomImage" alt="Product fullscreen image">
+  </div>
   <script>
     (() => {
       const MY = {
