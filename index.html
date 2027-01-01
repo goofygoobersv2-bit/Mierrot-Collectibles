@@ -1222,6 +1222,302 @@ iframe[src*="app.netlify.com"],
 .logo-copy small { display:block; color:#a3a2a0; font-size:9px; line-height:1; font-weight:700; letter-spacing:.22em; }
 .sidebar-brand { gap:10px; }
 .sidebar-brand-mark { display:block; flex:0 0 52px; width:52px; height:56px; padding:0; border:0; border-radius:0; background:transparent; object-fit:contain; object-position:center; color:transparent; font-size:0; }
+
+/* MIERROT — PREMIUM INTERACTION SYSTEM */
+:root {
+  --control-bg: #1b1b1f;
+  --control-bg-hover: #242429;
+  --control-border: #38383f;
+  --control-border-hover: #66635b;
+  --control-text: #e9e6df;
+  --control-muted: #aaa7a0;
+  --control-primary: #eeeae2;
+  --control-primary-text: #171719;
+  --control-focus: rgba(238,234,226,.78);
+}
+button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed !important;
+}
+.wishlist-heart-icon,
+.share-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill .18s ease, transform .18s ease, stroke-width .18s ease;
+}
+.saved .wishlist-heart-icon {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+.btn-white,
+.add-btn,
+.checkout-place-btn,
+.cart-checkout-btn,
+.filter-panel-footer .btn-white {
+  border: 1px solid #f5f1e8 !important;
+  border-radius: 13px !important;
+  background: var(--control-primary) !important;
+  color: var(--control-primary-text) !important;
+  font-weight: 740 !important;
+  letter-spacing: -.015em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 5px 16px rgba(0,0,0,.16) !important;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+.btn-white:active,
+.add-btn:active,
+.checkout-place-btn:active,
+.cart-checkout-btn:active {
+  transform: translateY(1px) scale(.992) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.14) !important;
+}
+.btn-white:disabled,
+.add-btn:disabled,
+.checkout-place-btn:disabled,
+.cart-checkout-btn:disabled {
+  opacity: .4 !important;
+  box-shadow: none !important;
+}
+.product-detail-actions {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(138px,19%,184px);
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 20px;
+}
+.product-detail-actions .product-add-btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  padding: 0 20px;
+  border-radius: 13px !important;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.product-detail-actions .product-wishlist-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  padding: 0 12px;
+  border: 1px solid #414149;
+  border-radius: 13px;
+  background: linear-gradient(180deg,#222227 0%,#1a1a1e 100%);
+  color: #e9e6df;
+  font-size: 13px;
+  font-weight: 680;
+  letter-spacing: -.01em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 4px 12px rgba(0,0,0,.12);
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.product-detail-actions .product-wishlist-btn .wishlist-heart-icon {
+  width: 18px;
+  height: 18px;
+}
+.product-detail-actions .product-wishlist-btn.saved {
+  border-color: #80796b;
+  background: linear-gradient(180deg,rgba(238,234,226,.15),rgba(238,234,226,.08));
+  color: #f2eee5;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 14px rgba(0,0,0,.15);
+}
+.product-icon-btn,
+.card-icon-btn {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(23,23,27,.86);
+  color: #f1eee7;
+  box-shadow: 0 3px 10px rgba(0,0,0,.16);
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.product-icon-btn { width: 42px; height: 42px; }
+.card-icon-btn { width: 38px; height: 38px; }
+.product-icon-btn svg,
+.card-icon-btn svg { width: 17px; height: 17px; }
+.product-icon-btn.saved,
+.card-icon-btn.saved {
+  color: #f1eee7;
+  border-color: rgba(238,234,226,.62);
+  background: rgba(238,234,226,.15);
+}
+.wishlist-header-btn.active {
+  color: #f1eee7 !important;
+  border-color: #777268 !important;
+  background: #28282c !important;
+}
+.header .icon-btn {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 3px 9px rgba(0,0,0,.12);
+}
+.toolbar-button,
+.pay-btn,
+.filter-choice,
+.filter-panel-footer #filterClearBtn,
+.clear-filters-btn,
+.copy-payment,
+.filter-panel-header button {
+  border: 1px solid var(--control-border);
+  border-radius: 11px;
+  background: var(--control-bg);
+  color: var(--control-text);
+  font-weight: 650;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.toolbar-button { min-height: 48px; }
+.pay-btn { min-height: 44px; }
+.pay-btn.active,
+.filter-choice.selected {
+  border-color: #8b8578 !important;
+  background: rgba(238,234,226,.12) !important;
+  color: #f1eee7 !important;
+}
+.filter-pill,
+.quick-tabs button {
+  border-radius: 999px;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.filter-pill.active,
+.quick-tabs button.active {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+.qty-btn,
+.cart-product-controls .qty-btn {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px !important;
+  border: 1px solid #3b3b42 !important;
+  background: #25252a !important;
+  color: #f0eee8 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.qty-btn:disabled { opacity: .32 !important; }
+.picker-btn {
+  border-radius: 11px !important;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.page-back-btn,
+.product-back-btn,
+.cart-remove-btn,
+.home-see-all {
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.page-back-btn { border-radius: 14px !important; }
+.product-back-btn { border-radius: 8px; }
+.sort-menu button,
+.filter-panel-header button,
+.filter-panel-footer button,
+.gallery-zoom-overlay button,
+.gallery-arrow,
+.gallery-zoom-btn,
+.product-thumb,
+.home-hero-cta,
+.home-hero-arrow,
+.home-collection-card {
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.product-thumb.active {
+  border-color: #c7c1b5 !important;
+  box-shadow: 0 0 0 1px rgba(238,234,226,.18) !important;
+}
+.filter-choice.selected {
+  border-color: #8b8578 !important;
+  color: #f1eee7 !important;
+}
+.home-hero-cta {
+  border-radius: 11px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 5px 14px rgba(0,0,0,.16);
+}
+.mobile-purchase-bar .btn-white {
+  min-height: 48px !important;
+  border-radius: 12px !important;
+  padding: 10px 18px !important;
+}
+@media (hover:hover) {
+  .btn-white:hover:not(:disabled),
+  .add-btn:hover:not(:disabled),
+  .checkout-place-btn:hover:not(:disabled),
+  .cart-checkout-btn:hover:not(:disabled) {
+    background: #faf7f0 !important;
+    border-color: #fffdf8 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 22px rgba(0,0,0,.2) !important;
+    transform: translateY(-1px);
+  }
+  .product-detail-actions .product-wishlist-btn:hover:not(:disabled) {
+    border-color: #77736a;
+    background: linear-gradient(180deg,#2a2a30 0%,#202024 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 7px 18px rgba(0,0,0,.22);
+    transform: translateY(-1px);
+  }
+  .product-detail-actions .product-wishlist-btn.saved:hover:not(:disabled) {
+    background: linear-gradient(180deg,rgba(238,234,226,.2),rgba(238,234,226,.11));
+  }
+  .product-icon-btn:hover,
+  .card-icon-btn:hover,
+  .header .icon-btn:hover {
+    border-color: #77736a;
+    background: rgba(45,45,50,.94);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(0,0,0,.22);
+    transform: translateY(-1px);
+  }
+  .toolbar-button:hover,
+  .pay-btn:hover:not(.active),
+  .filter-choice:hover:not(.selected),
+  .filter-panel-footer #filterClearBtn:hover,
+  .clear-filters-btn:hover,
+  .filter-panel-header button:hover {
+    border-color: var(--control-border-hover);
+    background: var(--control-bg-hover);
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  }
+  .qty-btn:hover:not(:disabled) {
+    border-color: #77736a !important;
+    background: #303036 !important;
+    transform: translateY(-1px);
+  }
+  .filter-pill:hover,
+  .quick-tabs button:hover { border-color: #858074 !important; color: #f1eee7 !important; }
+  .picker-btn:hover:not(:disabled) { border-color: #77736a !important; }
+  .product-back-btn:hover,
+  .page-back-btn:hover,
+  .home-see-all:hover { color: #fff; }
+  .product-thumb:hover { border-color: #858074; opacity: 1; }
+  .sort-menu button:hover,
+  .gallery-zoom-overlay button:hover,
+  .gallery-arrow:hover,
+  .gallery-zoom-btn:hover { background: #303036; }
+  .home-hero-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+}
+@media (max-width:679px) {
+  .product-detail-actions { grid-template-columns: minmax(0,1fr) 132px; gap: 9px; margin-top: 18px; }
+  .product-detail-actions .product-add-btn,
+  .product-detail-actions .product-wishlist-btn { min-height: 58px; }
+  .product-detail-actions .product-add-btn { padding: 0 12px; font-size: 14px; }
+  .product-detail-actions .product-wishlist-btn { gap: 7px; padding: 0 8px; font-size: 12px; }
+  .product-detail-actions .product-wishlist-btn .wishlist-heart-icon { width: 17px; height: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .product-wishlist-btn, .wishlist-heart-icon { transition: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -2050,8 +2346,8 @@ iframe[src*="app.netlify.com"],
       return '<article class="prod-card" data-view="' + esc(p.id) + '" tabindex="0" aria-label="View ' + esc(p.name) + '">' +
         '<div class="prod-img" style="' + bg + '"><span class="prod-tag ' + (availability === 'preorder' ? 'tag-pre' : availability === 'soldout' ? 'tag-sold' : 'tag-stock') + '">' +
         (availability === 'soldout' ? 'SOLD OUT' : availability === 'preorder' ? 'PRE-ORDER' : 'IN-STOCK') + '</span>' +
-        '<div class="card-actions"><button class="card-icon-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '" aria-label="Add to wishlist">' + (saved ? '♥' : '♡') + '</button>' +
-        '<button class="card-icon-btn" type="button" data-share-id="' + esc(p.id) + '" aria-label="Share product">↗</button></div>' +
+        '<div class="card-actions"><button class="card-icon-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '" aria-label="' + (saved ? 'Remove from wishlist' : 'Add to wishlist') + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><svg class="wishlist-heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>' +
+        '<button class="card-icon-btn" type="button" data-share-id="' + esc(p.id) + '" aria-label="Share product"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></button></div>' +
         (safeUrl ? '' : '<span class="prod-img-placeholder">No Photo</span>') + '</div>' +
         '<div class="prod-body"><div class="prod-name">' + esc(p.name) + '</div><div class="prod-series">' +
         esc([brand, series].filter(Boolean).join(' · ') || 'Collectible Figure') + '</div><div class="prod-price">' + fmtMMK(p.price) +
@@ -2126,8 +2422,8 @@ iframe[src*="app.netlify.com"],
       const qty = !sold ? '<div class="product-quantity-row"><label for="productQty">Quantity</label><select id="productQty">' +
         Array.from({ length: maxQty }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join('') + '</select></div>' : '';
       return '<section class="product-page"><div class="product-page-top"><button class="product-back-btn" id="productBackBtn" type="button"><span>←</span> Back</button>' +
-        '<div class="product-top-actions"><button class="product-icon-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '">' + (saved ? '♥' : '♡') + '</button>' +
-        '<button class="product-icon-btn" type="button" data-share-id="' + esc(p.id) + '">↗</button></div></div>' +
+        '<div class="product-top-actions"><button class="product-icon-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '" aria-label="' + (saved ? 'Remove from wishlist' : 'Add to wishlist') + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><svg class="wishlist-heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>' +
+        '<button class="product-icon-btn" type="button" data-share-id="' + esc(p.id) + '" aria-label="Share product"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></button></div></div>' +
         '<div class="product-layout"><div class="product-gallery ' + (photos.length > 1 ? 'has-thumbs' : '') + '">' + thumbHtml +
         '<div class="product-stage" id="productStage">' + mainPhoto +
         (photos.length > 1 ? '<button class="gallery-arrow gallery-prev" type="button" data-gallery-step="-1" aria-label="Previous photo">‹</button><button class="gallery-arrow gallery-next" type="button" data-gallery-step="1" aria-label="Next photo">›</button>' : '') +
@@ -2142,7 +2438,7 @@ iframe[src*="app.netlify.com"],
         (availability === 'preorder' && p.deadline ? '<div class="product-deadline">Pre-order deadline: ' + esc(p.deadline) + '</div>' : '') + qty +
         '<div class="product-detail-actions"><button class="btn-white product-add-btn" type="button" data-detail-add="' + esc(p.id) + '" ' + (sold ? 'disabled' : '') + '>' +
         (availability === 'soldout' ? 'Sold Out' : p.closed ? 'Pre-Order Closed' : 'Add to Cart') + '</button>' +
-        '<button class="product-wishlist-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '">' + (saved ? '♥ Saved' : '♡ Wishlist') + '</button></div>' +
+        '<button class="product-wishlist-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><svg class="wishlist-heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>' + (saved ? 'Saved' : 'Wishlist') + '</span></button></div>' +
         specs + description + '</div></div>' + relatedSection +
         (!sold ? '<div class="mobile-purchase-bar"><div><span>Price</span><strong>' + fmtMMK(p.price) + '</strong></div><button class="btn-white" type="button" data-detail-add="' + esc(p.id) + '">Add to Cart</button></div>' : '') +
         '</section>';
