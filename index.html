@@ -2736,50 +2736,50 @@ function showCheckoutError(message, focusId) {
         : '';
       const eta = quote.ready ? formatDeliveryEta(quote) : '';
       if (!items.length) {
-        return \`
+        return `
           <section class="checkout-page">
             <div class="checkout-page-heading"><button class="page-back-btn" id="backCheckoutBtn" type="button" aria-label="Back to cart">‹</button><h2>Checkout</h2></div>
             <div class="empty"><p>Your cart is empty.</p></div>
             <button class="btn-white" type="button" data-tab="catalog">Continue shopping</button>
-          </section>\`;
+          </section>`;
       }
-      return \`
+      return `
         <section class="checkout-page">
           <div class="checkout-page-heading"><button class="page-back-btn" id="backCheckoutBtn" type="button" aria-label="Back to cart">‹</button><h2>Checkout</h2></div>
           <div class="checkout-summary-card">
-            \${items.map((item) => \`<div class="checkout-summary-line"><span>\${item.qty} × \${esc(item.name)}</span><strong>\${fmtMMK(item.price * item.qty)}</strong></div>\`).join('')}
-            <div class="checkout-summary-line"><span>Items subtotal</span><strong>\${fmtMMK(subtotal)}</strong></div>
-            <div class="checkout-summary-line"><span>Wepozt delivery\${quote.ready ? ' · ' + esc(quote.zone) : ''}</span><strong>\${quote.ready ? fmtMMK(deliveryFee) : 'Not available'}</strong></div>
-            \${quote.ready ? '<div class="checkout-summary-line"><span>Estimated delivery</span><strong>' + esc(eta) + '</strong></div>' : ''}
-            <div class="checkout-summary-total"><span>Total to pay</span><strong>\${quote.ready ? fmtMMK(total) : '—'}</strong></div>
+            ${items.map((item) => `<div class="checkout-summary-line"><span>${item.qty} × ${esc(item.name)}</span><strong>${fmtMMK(item.price * item.qty)}</strong></div>`).join('')}
+            <div class="checkout-summary-line"><span>Items subtotal</span><strong>${fmtMMK(subtotal)}</strong></div>
+            <div class="checkout-summary-line"><span>Wepozt delivery${quote.ready ? ' · ' + esc(quote.zone) : ''}</span><strong>${quote.ready ? fmtMMK(deliveryFee) : 'Not available'}</strong></div>
+            ${quote.ready ? '<div class="checkout-summary-line"><span>Estimated delivery</span><strong>' + esc(eta) + '</strong></div>' : ''}
+            <div class="checkout-summary-total"><span>Total to pay</span><strong>${quote.ready ? fmtMMK(total) : '—'}</strong></div>
           </div>
           <div class="checkout-delivery-note">
             <div class="delivery-note-line"><span class="note-icon">♧</span><span>Delivery by Wepozt</span></div>
-            <div class="delivery-note-line delivery-note-emphasis"><span class="note-icon">ⓘ</span><strong>\${quote.ready ? 'Delivery quote confirmed for ' + esc(profile.city) + ' · ' + fmtMMK(deliveryFee) : esc(quote.reason || 'Choose your state and city to calculate delivery.')}</strong></div>
-            <div class="delivery-note-line"><span>No cash on delivery · Prepaid via \${esc(getPaymentMethodsLabel())}</span></div>
+            <div class="delivery-note-line delivery-note-emphasis"><span class="note-icon">ⓘ</span><strong>${quote.ready ? 'Delivery quote confirmed for ' + esc(profile.city) + ' · ' + fmtMMK(deliveryFee) : esc(quote.reason || 'Choose your state and city to calculate delivery.')}</strong></div>
+            <div class="delivery-note-line"><span>No cash on delivery · Prepaid via ${esc(getPaymentMethodsLabel())}</span></div>
           </div>
-          \${policyHtml}
+          ${policyHtml}
           <div class="checkout-section">
             <h3>Delivery details</h3>
-            <div class="field"><label for="nameInput">Full Name</label><input id="nameInput" type="text" value="\${esc(profile.name)}" placeholder="Your full name" autocomplete="name"></div>
-            <div class="field"><label for="phoneInput">Phone Number</label><input id="phoneInput" type="tel" value="\${esc(profile.phone)}" placeholder="09 xxx xxx xxx" autocomplete="tel"><div id="phoneErr" class="err-text">Enter a valid Myanmar mobile number starting with 09.</div></div>
-            <div class="field"><label>State / Region</label><button type="button" class="picker-btn \${profile.state ? '' : 'placeholder'}" id="statePickerBtn"><span>\${esc(profile.state || 'Choose your state or region')}</span><span>⌄</span></button></div>
-            <div class="field"><label>City / Town</label><button type="button" class="picker-btn \${profile.city ? '' : 'placeholder'}" id="cityPickerBtn" \${profile.state ? '' : 'disabled'}><span>\${esc(profile.city || (profile.state ? 'Choose your city or town' : 'Choose a state or region first'))}</span><span>⌄</span></button></div>
-            <div class="field"><label for="townshipInput">Township</label><input id="townshipInput" type="text" value="\${esc(profile.township)}" placeholder="Enter your township" autocomplete="address-level3"></div>
-            <div class="field"><label for="addressInput">Ward (ရပ်ကွက်), Street, House/Building No., Landmark</label><textarea id="addressInput" placeholder="Enter your full delivery address" autocomplete="street-address">\${esc(profile.address)}</textarea></div>
+            <div class="field"><label for="nameInput">Full Name</label><input id="nameInput" type="text" value="${esc(profile.name)}" placeholder="Your full name" autocomplete="name"></div>
+            <div class="field"><label for="phoneInput">Phone Number</label><input id="phoneInput" type="tel" value="${esc(profile.phone)}" placeholder="09 xxx xxx xxx" autocomplete="tel"><div id="phoneErr" class="err-text">Enter a valid Myanmar mobile number starting with 09.</div></div>
+            <div class="field"><label>State / Region</label><button type="button" class="picker-btn ${profile.state ? '' : 'placeholder'}" id="statePickerBtn"><span>${esc(profile.state || 'Choose your state or region')}</span><span>⌄</span></button></div>
+            <div class="field"><label>City / Town</label><button type="button" class="picker-btn ${profile.city ? '' : 'placeholder'}" id="cityPickerBtn" ${profile.state ? '' : 'disabled'}><span>${esc(profile.city || (profile.state ? 'Choose your city or town' : 'Choose a state or region first'))}</span><span>⌄</span></button></div>
+            <div class="field"><label for="townshipInput">Township</label><input id="townshipInput" type="text" value="${esc(profile.township)}" placeholder="Enter your township" autocomplete="address-level3"></div>
+            <div class="field"><label for="addressInput">Ward (ရပ်ကွက်), Street, House/Building No., Landmark</label><textarea id="addressInput" placeholder="Enter your full delivery address" autocomplete="street-address">${esc(profile.address)}</textarea></div>
             <p class="checkout-profile-note">Your saved Profile delivery details are filled automatically. Changes here are also saved to your Profile.</p>
           </div>
           <div class="checkout-section">
             <h3>Payment</h3>
-            \${availableMethods.length && quote.ready ? \`
-              <div class="pay-row checkout-pay-row">\${availableMethods.map((method) => \`<button class="pay-btn \${state.payment === method[0] ? 'active' : ''}" type="button" data-pay="\${esc(method[0])}">\${esc(method[0])}</button>\`).join('')}</div>
-              \${availableMethods.filter((method) => method[0] === state.payment).map((method) => \`<div class="payment-instructions"><p>1. Open \${esc(method[0])} and send <strong>\${fmtMMK(total)}</strong> to <strong>\${esc(method[1])}</strong> (\${esc(method[2])}).</p><button type="button" class="copy-payment" data-copy-payment="\${esc(method[1])}">Copy number</button><p>2. Take a screenshot of the successful payment.</p><p>3. Upload the screenshot below and place your order.</p></div>\`).join('')}
-            \` : '<div class="empty"><p>' + esc(quote.reason || 'Payment and delivery details are not configured yet. Please contact the shop.') + '</p></div>'}
-            <div class="field"><label>Payment screenshot</label><label class="proof-upload"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-title">\${proof ? 'Screenshot selected ✓ · Tap to change' : 'Tap to upload your screenshot'}</span><span class="proof-upload-hint">\${proof ? esc(proof.name || 'Image selected') : 'JPG or PNG image'}</span><input id="proofInput" type="file" accept="image/*" aria-label="Payment screenshot"></label></div>
+            ${availableMethods.length && quote.ready ? `
+              <div class="pay-row checkout-pay-row">${availableMethods.map((method) => `<button class="pay-btn ${state.payment === method[0] ? 'active' : ''}" type="button" data-pay="${esc(method[0])}">${esc(method[0])}</button>`).join('')}</div>
+              ${availableMethods.filter((method) => method[0] === state.payment).map((method) => `<div class="payment-instructions"><p>1. Open ${esc(method[0])} and send <strong>${fmtMMK(total)}</strong> to <strong>${esc(method[1])}</strong> (${esc(method[2])}).</p><button type="button" class="copy-payment" data-copy-payment="${esc(method[1])}">Copy number</button><p>2. Take a screenshot of the successful payment.</p><p>3. Upload the screenshot below and place your order.</p></div>`).join('')}
+            ` : '<div class="empty"><p>' + esc(quote.reason || 'Payment and delivery details are not configured yet. Please contact the shop.') + '</p></div>'}
+            <div class="field"><label>Payment screenshot</label><label class="proof-upload"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-title">${proof ? 'Screenshot selected ✓ · Tap to change' : 'Tap to upload your screenshot'}</span><span class="proof-upload-hint">${proof ? esc(proof.name || 'Image selected') : 'JPG or PNG image'}</span><input id="proofInput" type="file" accept="image/*" aria-label="Payment screenshot"></label></div>
             <div id="checkoutError" class="checkout-error" role="alert"></div>
-            <button class="btn-white checkout-place-btn" id="placeOrderBtn" type="button" \${availableMethods.length && quote.ready ? '' : 'disabled'}>\${quote.ready ? 'Place Order · ' + fmtMMK(total) : 'Delivery quote required'}</button>
+            <button class="btn-white checkout-place-btn" id="placeOrderBtn" type="button" ${availableMethods.length && quote.ready ? '' : 'disabled'}>${quote.ready ? 'Place Order · ' + fmtMMK(total) : 'Delivery quote required'}</button>
           </div>
-        </section>\`;
+        </section>`;
     }
 
 function render(focusSearchInput = false, animate = false) {
