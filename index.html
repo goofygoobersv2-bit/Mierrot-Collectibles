@@ -1066,6 +1066,7 @@ iframe[src*="app.netlify.com"],
 
 /* DISCOVERY RAILS — NEW ARRIVALS, RECENTLY VIEWED & RELATED FIGURES */
 .catalog-discovery{display:grid;gap:26px;margin:24px 0 30px}
+.catalog-discovery[hidden]{display:none!important}
 .catalog-feature{display:grid;gap:12px;min-width:0}
 .catalog-feature-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .catalog-feature-head h3,.catalog-feature-head h2{margin:0;color:#f4f3ef;font-size:19px;font-weight:730;letter-spacing:-.035em}
@@ -1678,6 +1679,7 @@ iframe[src*="app.netlify.com"],
     }
 
     function renderCatalogDiscovery() {
+      if (String(state.search || '').trim() || activeFilterCount() > 0) return '';
       const arrivals = getNewArrivals(4);
       const viewed = getRecentlyViewed(6);
       const sections = [];
