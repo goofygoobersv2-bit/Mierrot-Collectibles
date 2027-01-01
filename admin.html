@@ -565,14 +565,51 @@ async function loadMore() {
     try {
       const signed = await api('/storage/v1/object/sign/proofs/' + x.proof, { method: 'POST', body: JSON.stringify({ expiresIn: 3600 }) });
       const link = el('a'); link.href = img.src = URL_ + '/storage/v1' + signed.signedURL; link.target = '_blank';
-      img.style.cssText = 'width:180px;height:220px'; link.append(img); box.append(link);
+      img.style.cssText = 'width:180px;height:220px;object-fit:contain;display:block'; link.append(img); box.append(link);
     } catch (_) { box.append(el('small', '', 'Screenshot not found')); }
+    box.append(el('small', '', x.stock_committed
+      ? 'Stock deducted · confirmed order'
+      : 'Stock not deducted · pending review'));
+    box.append(el('small', '', 'Payment proof · click the image to enlarge'));
     const pick = el('select');
-    for (const v of ['pending', 'confirmed', 'shipped', 'cancelled']) { const op = el('option', '', v[0].toUpperCase() + v.slice(1)); op.value = v; pick.append(op); }
-    pick.value = x.status; pick.disabled = x.status === 'cancelled';
-    pick.onchange = () => {
-      if (pick.value === 'cancelled' && !confirm('Cancel this order and return the stock?')) { pick.value = x.status; return; }
-      run('/rest/v1/orders?id=eq.' + x.id, 'PATCH', { status: pick.value });
+    const allowedStatuses = x.status === 'pending'
+      ? ['pending', 'confirmed', 'cancelled']
+      : x.status === 'confirmed'
+        ? ['confirmed', 'shipped', 'cancelled']
+        : [x.status];
+    for (const v of allowedStatuses) {
+      const op = el('option', '', v[0].toUpperCase() + v.slice(1));
+      op.value = v;
+      pick.append(op);
+    }
+    pick.value = x.status;
+    pick.disabled = ['shipped', 'cancelled'].includes(x.status);
+    pick.onchange = async () => {
+      const nextStatus = pick.value;
+      if (nextStatus === 'confirmed' &&
+          !confirm('Confirm this order? Make sure the payment has actually arrived. Stock will be deducted now.')) {
+        pick.value = x.status;
+        return;
+      }
+      if (nextStatus === 'cancelled') {
+        const message = x.stock_committed
+          ? 'Cancel this confirmed order and return its stock?'
+          : 'Cancel this pending order? No stock has been deducted.';
+        if (!confirm(message)) { pick.value = x.status; return; }
+      }
+      pick.disabled = true;
+      try {
+        await api('/rest/v1/rpc/set_order_status', {
+          method: 'POST',
+          body: JSON.stringify({ p_order_id: x.id, p_status: nextStatus })
+        });
+        await load();
+        say('Order #' + x.code + ' marked ' + nextStatus + '.');
+      } catch (error) {
+        pick.value = x.status;
+        pick.disabled = false;
+        say(error.message);
+      }
     };
     box.append(pick); return box;
   }));
