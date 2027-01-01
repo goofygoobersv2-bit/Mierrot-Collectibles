@@ -992,8 +992,8 @@ iframe#nl-badge-frame { display:none !important; }
 .mobile-purchase-bar{display:none}
 body.product-open .bottom-nav{display:none}
 body.product-open{padding-bottom:0}
-@media(min-width:760px){.container{max-width:1180px}.product-info{position:sticky;top:92px}.product-page{padding-top:8px}}
-@media(max-width:759px){
+@media(min-width:680px){.container{max-width:1180px}.product-info{position:sticky;top:92px}.product-page{padding-top:8px}}
+@media(max-width:679px){
   .container{padding-left:14px;padding-right:14px}
   .toolbar-button{min-height:44px;padding:9px 8px;font-size:12px;gap:5px}
   .catalog-toolbar{gap:12px}.prod-grid{gap:10px}.prod-body{padding:10px}
@@ -1061,6 +1061,29 @@ iframe[src*="app.netlify.com"],
 .cat-card:active, .prod-card:active {
   background: #202024 !important;
   border-color: #45464b !important;
+}
+
+
+/* DISCOVERY RAILS — NEW ARRIVALS, RECENTLY VIEWED & RELATED FIGURES */
+.catalog-discovery{display:grid;gap:26px;margin:24px 0 30px}
+.catalog-feature{display:grid;gap:12px;min-width:0}
+.catalog-feature-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.catalog-feature-head h3,.catalog-feature-head h2{margin:0;color:#f4f3ef;font-size:19px;font-weight:730;letter-spacing:-.035em}
+.catalog-feature-head p{margin:4px 0 0;color:#a3a2a0;font-size:12px;line-height:1.4}
+.catalog-clear-link{border:0;background:transparent;color:#b8b5ae;padding:7px 3px;font-size:12px;font-weight:650;cursor:pointer}
+.product-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,230px);gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 9px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
+.product-rail .prod-card{min-width:0;scroll-snap-align:start}
+.product-related{display:grid;gap:13px;margin:34px 0 10px;padding-top:24px;border-top:1px solid #303034}
+.product-related .catalog-feature-head h2{margin:0;color:#f4f3ef;font-size:20px;font-weight:740}
+.product-related .product-rail{grid-auto-columns:minmax(190px,230px)}
+@media(min-width:680px){
+  .catalog-discovery{gap:30px;margin:30px 0 38px}
+  .product-rail{grid-auto-columns:minmax(210px,240px);gap:14px}
+}
+@media(max-width:679px){
+  .catalog-feature-head h3{font-size:17px}
+  .product-rail{grid-auto-columns:minmax(172px,46vw);gap:10px}
+  .product-related{margin-top:28px}
 }
 
 </style>
@@ -1226,6 +1249,7 @@ iframe[src*="app.netlify.com"],
       filterDraft: null,
       filterMode: 'catalog',
       wishlist: Array.isArray(readStorage('bebop_wishlist', [])) ? readStorage('bebop_wishlist', []) : [],
+      recentlyViewed: Array.isArray(readStorage('bebop_recently_viewed', [])) ? readStorage('bebop_recently_viewed', []) : [],
       currentProductId: null,
       productReturnTab: 'catalog',
       productScrollY: 0,
@@ -1316,6 +1340,7 @@ iframe[src*="app.netlify.com"],
         localStorage.setItem(ownKey('bebop_orders'), JSON.stringify(state.orders));
         localStorage.setItem(ownKey('bebop_profile'), JSON.stringify(state.profile));
         localStorage.setItem(ownKey('bebop_wishlist'), JSON.stringify(state.wishlist));
+        localStorage.setItem(ownKey('bebop_recently_viewed'), JSON.stringify(state.recentlyViewed));
       } catch (_) {}
       updateBadge();
     }
@@ -1544,12 +1569,18 @@ iframe[src*="app.netlify.com"],
         } else showToast(shareText);
       } catch (error) { if (error?.name !== 'AbortError') showToast('Could not share this product'); }
     }
+    function recordRecentlyViewed(id) {
+      state.recentlyViewed = [id, ...state.recentlyViewed.filter((savedId) => String(savedId) !== String(id))].slice(0, 10);
+      try { localStorage.setItem(ownKey('bebop_recently_viewed'), JSON.stringify(state.recentlyViewed)); } catch (_) {}
+    }
+
     function openProduct(id) {
       const p = PRODUCTS.find((item) => String(item.id) === String(id));
       if (!p) return;
       state.productReturnTab = state.tab === 'product' ? state.productReturnTab : state.tab;
       state.productScrollY = window.scrollY || 0;
       state.currentProductId = p.id;
+      recordRecentlyViewed(p.id);
       state.galleryIndex = 0;
       state.tab = 'product';
       render(false, true);
@@ -1600,6 +1631,68 @@ iframe[src*="app.netlify.com"],
     function renderNoProducts(message) {
       return '<div class="empty filter-empty"><p>' + esc(message || 'No figures match your filters.') + '</p><button type="button" class="clear-filters-btn" id="clearAllFilters">Clear filters</button></div>';
     }
+    function newestFirst(items) {
+      return items.slice().sort((a, b) => {
+        const aTime = Date.parse(a.created_at || '') || 0;
+        const bTime = Date.parse(b.created_at || '') || 0;
+        return bTime - aTime;
+      });
+    }
+
+    function getNewArrivals(limit = 4) {
+      return newestFirst(PRODUCTS.filter((p) => productAvailability(p) !== 'soldout')).slice(0, limit);
+    }
+
+    function getRecentlyViewed(limit = 6) {
+      return state.recentlyViewed
+        .map((id) => PRODUCTS.find((p) => String(p.id) === String(id)))
+        .filter(Boolean)
+        .slice(0, limit);
+    }
+
+    function getRelatedProducts(product, limit = 4) {
+      const candidates = PRODUCTS.filter((item) => String(item.id) !== String(product.id) && productAvailability(item) !== 'soldout');
+      const series = productSeries(product).toLowerCase();
+      const brand = productBrand(product).toLowerCase();
+      const type = productType(product).toLowerCase();
+      const category = String(product.category || '').toLowerCase();
+      const ranked = candidates.map((item) => {
+        let score = 0;
+        if (series && productSeries(item).toLowerCase() === series) score += 5;
+        if (brand && productBrand(item).toLowerCase() === brand) score += 3;
+        if (type && productType(item).toLowerCase() === type) score += 1;
+        if (category && String(item.category || '').toLowerCase() === category) score += 1;
+        return { item, score };
+      });
+      ranked.sort((a, b) => b.score - a.score ||
+        (Date.parse(b.item.created_at || '') || 0) - (Date.parse(a.item.created_at || '') || 0));
+      const matched = ranked.filter((entry) => entry.score > 0).map((entry) => entry.item);
+      if (matched.length >= limit) return matched.slice(0, limit);
+      const used = new Set(matched.map((item) => String(item.id)));
+      const fallback = newestFirst(candidates).filter((item) => !used.has(String(item.id)));
+      return [...matched, ...fallback].slice(0, limit);
+    }
+
+    function renderProductRail(items) {
+      return '<div class="product-rail">' + items.map(renderProductCard).join('') + '</div>';
+    }
+
+    function renderCatalogDiscovery() {
+      const arrivals = getNewArrivals(4);
+      const viewed = getRecentlyViewed(6);
+      const sections = [];
+      if (arrivals.length) {
+        sections.push('<section class="catalog-feature"><div class="catalog-feature-head"><div><h3>New Arrivals</h3><p>Fresh additions to the collection</p></div></div>' +
+          renderProductRail(arrivals) + '</section>');
+      }
+      if (viewed.length) {
+        sections.push('<section class="catalog-feature"><div class="catalog-feature-head"><div><h3>Recently Viewed</h3><p>Pick up where you left off</p></div>' +
+          '<button type="button" id="clearRecentlyViewed" class="catalog-clear-link">Clear</button></div>' +
+          renderProductRail(viewed) + '</section>');
+      }
+      return sections.length ? '<div class="catalog-discovery" id="catalogDiscovery">' + sections.join('') + '</div>' : '';
+    }
+
     function renderProductCard(p) {
       const cover = Array.isArray(p.images) && p.images.length ? p.images[0] : p.image;
       const safeUrl = /^(https?:\/\/|(?!\/\/)[^:]+$)/i.test(cover || '') ? esc(String(cover).replace(/'/g, '%27')) : '';
@@ -1622,6 +1715,8 @@ iframe[src*="app.netlify.com"],
     function renderProductsOnly() {
       if (state.tab === 'catalog') {
         const list = getVisibleProducts('catalog'), count = document.getElementById('featuredCount'), grid = document.getElementById('featuredGrid');
+        const discovery = document.getElementById('catalogDiscovery');
+        if (discovery) discovery.hidden = !!state.search.trim() || activeFilterCount() > 0;
         if (count) count.textContent = list.length + (list.length === 1 ? ' figure' : ' figures');
         if (grid) grid.innerHTML = list.length ? '<div class="prod-grid">' + list.map(renderProductCard).join('') + '</div>' : renderNoProducts();
       } else if (state.tab === 'instock' || state.tab === 'preorder') {
@@ -1636,7 +1731,7 @@ iframe[src*="app.netlify.com"],
         list.length + (list.length === 1 ? ' figure' : ' figures') + '</span></div>' +
         '<div class="search-wrap"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
         '<input id="searchInput" class="search-input" type="text" value="' + esc(state.search) + '" placeholder="Search figures, anime or manufacturer"></div>' +
-        renderCatalogToolbar('catalog') + '<div id="featuredGrid">' +
+        renderCatalogToolbar('catalog') + renderCatalogDiscovery() + '<div id="featuredGrid">' +
         (list.length ? '<div class="prod-grid">' + list.map(renderProductCard).join('') + '</div>' : renderNoProducts()) + '</div></section>';
     }
     function renderStockTab(status, title) {
@@ -1679,6 +1774,8 @@ iframe[src*="app.netlify.com"],
       const specs = rows.length ? '<section class="product-specs"><h2>Specifications</h2><dl>' +
         rows.map((pair) => '<div><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>').join('') + '</dl></section>' : '';
       const description = p.description ? '<section class="product-description"><h2>Description</h2><p>' + esc(p.description).replace(/\n/g, '<br>') + '</p></section>' : '';
+      const related = getRelatedProducts(p, 4);
+      const relatedSection = related.length ? '<section class="product-related"><div class="catalog-feature-head"><div><h2>You May Also Like</h2><p>More figures to explore</p></div></div>' + renderProductRail(related) + '</section>' : '';
       const qty = !sold ? '<div class="product-quantity-row"><label for="productQty">Quantity</label><select id="productQty">' +
         Array.from({ length: maxQty }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join('') + '</select></div>' : '';
       return '<section class="product-page"><div class="product-page-top"><button class="product-back-btn" id="productBackBtn" type="button"><span>←</span> Back</button>' +
@@ -1699,7 +1796,7 @@ iframe[src*="app.netlify.com"],
         '<div class="product-detail-actions"><button class="btn-white product-add-btn" type="button" data-detail-add="' + esc(p.id) + '" ' + (sold ? 'disabled' : '') + '>' +
         (availability === 'soldout' ? 'Sold Out' : p.closed ? 'Pre-Order Closed' : 'Add to Cart') + '</button>' +
         '<button class="product-wishlist-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '">' + (saved ? '♥ Saved' : '♡ Wishlist') + '</button></div>' +
-        specs + description + '</div></div>' +
+        specs + description + '</div></div>' + relatedSection +
         (!sold ? '<div class="mobile-purchase-bar"><div><span>Price</span><strong>' + fmtMMK(p.price) + '</strong></div><button class="btn-white" type="button" data-detail-add="' + esc(p.id) + '">Add to Cart</button></div>' : '') +
         '</section>';
     }
@@ -2081,6 +2178,12 @@ iframe[src*="app.netlify.com"],
       const tabEl = e.target.closest('[data-tab]');
       if (tabEl) return switchTab(tabEl.dataset.tab);
 
+      if (e.target.closest('#clearRecentlyViewed')) {
+        state.recentlyViewed = [];
+        save();
+        render(false, true);
+        return;
+      }
       if (e.target.closest('#productBackBtn')) return backFromProduct();
       if (e.target.closest('#filterBtn')) return openFilterPanel();
       if (e.target.closest('#closeFilterBtn') || e.target.id === 'filterOverlay') return closeFilterPanel();
