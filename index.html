@@ -316,7 +316,137 @@
     }
     .add-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     iframe#nl-badge-frame, [id*="netlify-badge"] { display: none !important; opacity: 0 !important; pointer-events: none !important; }
-  </style>
+  
+
+/* MIERROT MINIMAL DESIGN SYSTEM */
+:root {
+  --bg: #101010;
+  --surface: #181818;
+  --surface-2: #222222;
+  --border: #303030;
+  --text: #f0eee8;
+  --muted: #aaa69c;
+  --accent: #d8d2c4;
+  --danger: #e47e76;
+  --white: #eee9dc;
+  --ease-spring: cubic-bezier(.2,.7,.2,1);
+  --ease-smooth: cubic-bezier(.2,.7,.2,1);
+}
+html { background: var(--bg); scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); letter-spacing: .005em; }
+.header {
+  background: rgba(16,16,16,.96);
+  border-bottom-color: #292929;
+  padding: 11px 18px;
+}
+.logo img { display:block; width:auto; height:46px; object-fit:contain; }
+.logo:active { transform:none; }
+.icon-btn {
+  width:42px; height:42px; border-radius:12px;
+  background:transparent; border-color:#363636;
+}
+.icon-btn:active { transform:none; background:var(--surface-2); }
+.badge { background:var(--white); color:#151515; border-radius:8px; }
+.container { max-width:620px; padding:20px 18px 28px; }
+.page-head { margin: 8px 0 18px; }
+.page-head h2 { font-size:24px; font-weight:650; letter-spacing:-.035em; }
+.page-head span { color:var(--muted); }
+.hero {
+  background:#171717; border:1px solid #303030; border-radius:14px;
+  padding:24px; margin-bottom:20px;
+}
+.pill-outline {
+  border-radius:6px; border-color:#454545; color:#d8d2c4;
+  padding:5px 8px; margin-bottom:16px; letter-spacing:.12em;
+}
+.hero h1 { font-size:clamp(29px,7vw,38px); line-height:1.08; font-weight:650; letter-spacing:-.045em; }
+.hero p { color:#b5b1a8; line-height:1.6; }
+.hero .terms { color:#d1ccc1; line-height:1.55; }
+.btn-white,.add-btn {
+  border-radius:9px; background:var(--white); color:#171717;
+  font-weight:700; box-shadow:none;
+}
+.btn-white { padding:14px 18px; }
+.btn-white:active,.add-btn:active { transform:translateY(1px); box-shadow:none; }
+.search-wrap { margin-bottom:18px; }
+.search-input {
+  border-radius:9px; background:#171717; border-color:#333;
+  padding:13px 14px 13px 42px;
+}
+.search-input:focus { border-color:#777064; box-shadow:0 0 0 2px rgba(216,210,196,.08); }
+.cat-grid { gap:10px; }
+.cat-card {
+  border-radius:12px; background:#171717; border-color:#2f2f2f;
+  padding:15px; gap:12px;
+}
+.cat-card:active,.prod-card:active { transform:none; background:#1d1d1d; border-color:#555; }
+.cat-icon { border-radius:9px; background:#242424; }
+.prod-grid { gap:12px; }
+.prod-card {
+  border-radius:12px; background:#171717; border-color:#303030;
+}
+.prod-img { background-color:#202020; }
+.prod-tag { border-radius:5px; letter-spacing:.08em; }
+.tag-pre { background:#ded7c7; color:#191919; }
+.tag-stock { background:#d8ded1; color:#1e241a; }
+.prod-body { padding:13px; gap:5px; }
+.prod-name { font-size:14px; line-height:1.35; font-weight:650; }
+.prod-series { color:#aaa69c; }
+.prod-price { font-size:14px; font-weight:700; }
+.add-btn { padding:11px 10px; font-size:12px; }
+.empty { border-radius:12px; border-color:#383838; background:#151515; }
+.filter-row { gap:7px; }
+.filter-pill {
+  border-radius:8px; padding:9px 13px; background:#171717;
+  border-color:#343434; color:#b6b2a9;
+}
+.filter-pill.active { background:var(--white); border-color:var(--white); color:#171717; }
+.order-card,.profile-card,.stats-grid {
+  border-radius:12px; background:#171717; border-color:#303030;
+}
+.order-card { padding:16px; }
+.status-pill { border-radius:5px; background:#ded7c7; color:#171717; }
+.avatar { border-radius:12px; background:#242424; }
+.stat-box { padding:17px 12px; }
+.stat-val { font-weight:700; }
+.field label { font-weight:650; }
+.field input,.field textarea,.picker-btn,.picker-search,.picker-option {
+  border-radius:9px; background:#171717; border-color:#333;
+}
+.field input,.field textarea { padding:13px 14px; }
+.field input:focus,.field textarea:focus,.picker-search:focus { border-color:#777064; }
+.field textarea { min-height:110px; }
+.picker-btn,.picker-option { padding:13px 14px; }
+.picker-option { border-radius:8px; }
+.picker-option.selected { border-color:#a69e8c; background:#242321; }
+.bottom-nav {
+  background:rgba(16,16,16,.98); border-top-color:#303030;
+  padding-top:10px;
+}
+.nav-btn { gap:5px; font-size:10px; letter-spacing:.01em; }
+.nav-btn.active { color:var(--white); }
+.overlay { background:rgba(0,0,0,.76); }
+.sheet {
+  background:#151515; border-color:#303030; border-radius:18px 18px 0 0;
+  max-height:88vh; padding:19px 18px calc(28px + env(safe-area-inset-bottom));
+}
+.sheet-head h3 { font-weight:650; letter-spacing:-.025em; }
+.cart-item { border-bottom-color:#303030; }
+.qty-btn { border-radius:7px; background:#252525; }
+.pay-btn { border-radius:8px; background:#1b1b1b; }
+.pay-btn.active { background:var(--white); color:#171717; border-color:var(--white); }
+.toast { border-radius:8px; background:var(--white); color:#171717; }
+@media (min-width:680px) {
+  .container { padding-top:28px; }
+  .prod-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .cat-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation:none !important; transition:none !important; }
+}
+
+</style>
 </head>
 <body>
   <header class="header">
@@ -785,8 +915,8 @@
 
     let settings = {};
     let proof = null;
-    const API = 'https://xqkjkjhaokapfdjssebs.supabase.co';
-    const APIKEY = 'sb_publishable_X3u7FsZlSRehQN9acPiIqQ_PO0CoX1P';
+    const API = 'https://tbhrteemnhcjzsstagsi.supabase.co';
+    const APIKEY = 'sb_publishable_1qJh6okvhgW06Vtg7eoxeQ_Uo09KF4A';
     const methods = () => [['KBZPay', settings.kbz_phone, settings.kbz_name], ['WavePay', settings.wave_phone, settings.wave_name]].filter((m) => m[1]);
 
     async function placeOrder(btn) {
@@ -987,8 +1117,8 @@
 
     async function loadProducts() {
       try {
-        const res = await fetch('https://xqkjkjhaokapfdjssebs.supabase.co/rest/v1/products?select=*&order=created_at.desc', {
-          headers: { apikey: 'sb_publishable_X3u7FsZlSRehQN9acPiIqQ_PO0CoX1P' }
+        const res = await fetch(API + '/rest/v1/products?select=*&order=created_at.desc', {
+          headers: { apikey: APIKEY }
         });
         if (!res.ok) throw new Error(res.status);
         PRODUCTS = await res.json();
