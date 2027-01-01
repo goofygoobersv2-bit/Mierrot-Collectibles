@@ -1518,6 +1518,20 @@ button:disabled {
   button, .product-wishlist-btn, .wishlist-heart-icon { transition: none !important; }
 }
 
+
+/* DELIVERY DETAILS & POLICY PRESENTATION */
+.checkout-policy-list{display:grid;gap:10px;margin:14px 0}
+.checkout-policy-list>div{padding:13px 15px;border:1px solid #303034;border-radius:12px;background:#17171a}
+.checkout-policy-list strong{display:block;color:#f1eee7;font-size:12px;margin-bottom:5px}
+.checkout-policy-list p{margin:0;color:#aaa7a0;font-size:12px;line-height:1.6;white-space:pre-line}
+.product-delivery-card{display:grid;gap:7px;margin-top:22px;padding:16px;border:1px solid #303034;border-radius:13px;background:linear-gradient(145deg,#1d1d21,#17171a)}
+.product-delivery-card>strong{color:#f1eee7;font-size:13px;font-weight:750}
+.product-delivery-card p{margin:0;color:#aaa7a0;font-size:12px;line-height:1.6}
+.product-delivery-card p strong{color:#e9e6df}
+.checkout-summary-line{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:7px 0;color:#aaa7a0;font-size:13px}
+.checkout-summary-line strong{color:#e9e6df;text-align:right;font-weight:650}
+.checkout-summary-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:13px;margin-top:6px;border-top:1px solid #38383d;color:#f1eee7;font-size:14px;font-weight:700}
+@media(max-width:679px){.product-delivery-card{margin-top:18px;padding:14px}}
 </style>
 </head>
 <body>
@@ -2414,9 +2428,12 @@ button:disabled {
           '" data-gallery-index="' + i + '" aria-label="Show photo ' + (i + 1) + '"><img src="' + esc(url) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '';
       const mainPhoto = photos[index] ? '<img src="' + esc(photos[index]) + '" alt="' + esc(p.name) + '" class="product-main-image" data-gallery-zoom>' :
         '<div class="product-no-photo">No product photos available</div>';
-      const specs = rows.length ? '<section class="product-specs"><h2>Specifications</h2><dl>' +
+      const specs = rows.length ? '<section class="product-specs"><h2>Figure details</h2><dl>' +
         rows.map((pair) => '<div><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>').join('') + '</dl></section>' : '';
       const description = p.description ? '<section class="product-description"><h2>Description</h2><p>' + esc(p.description).replace(/\n/g, '<br>') + '</p></section>' : '';
+      const deliveryConfig = settings.delivery_config && typeof settings.delivery_config === 'object' ? settings.delivery_config : {};
+      const productDeliveryNote = '<section class="product-delivery-card"><strong>Delivery with Wepozt</strong><p>Delivery fees and estimated delivery times are calculated at checkout after you select your destination.</p>' +
+        (availability === 'preorder' && deliveryConfig.preorder_message ? '<p><strong>Pre-order:</strong> ' + esc(deliveryConfig.preorder_message) + '</p>' : '') + '</section>';
       const related = getRelatedProducts(p, 4);
       const relatedSection = related.length ? '<section class="product-related"><div class="catalog-feature-head"><div><h2>You May Also Like</h2><p>More figures to explore</p></div></div>' + renderProductRail(related) + '</section>' : '';
       const qty = !sold ? '<div class="product-quantity-row"><label for="productQty">Quantity</label><select id="productQty">' +
@@ -2439,7 +2456,7 @@ button:disabled {
         '<div class="product-detail-actions"><button class="btn-white product-add-btn" type="button" data-detail-add="' + esc(p.id) + '" ' + (sold ? 'disabled' : '') + '>' +
         (availability === 'soldout' ? 'Sold Out' : p.closed ? 'Pre-Order Closed' : 'Add to Cart') + '</button>' +
         '<button class="product-wishlist-btn ' + (saved ? 'saved' : '') + '" type="button" data-wishlist-id="' + esc(p.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '"><svg class="wishlist-heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span>' + (saved ? 'Saved' : 'Wishlist') + '</span></button></div>' +
-        specs + description + '</div></div>' + relatedSection +
+        specs + description + productDeliveryNote + '</div></div>' + relatedSection +
         (!sold ? '<div class="mobile-purchase-bar"><div><span>Price</span><strong>' + fmtMMK(p.price) + '</strong></div><button class="btn-white" type="button" data-detail-add="' + esc(p.id) + '">Add to Cart</button></div>' : '') +
         '</section>';
     }
@@ -2507,86 +2524,62 @@ button:disabled {
     const APIKEY = 'sb_publishable_1qJh6okvhgW06Vtg7eoxeQ_Uo09KF4A';
     const methods = () => [['KBZPay', settings.kbz_phone, settings.kbz_name], ['WavePay', settings.wave_phone, settings.wave_name]].filter((m) => m[1]);
 
+    
     async function placeOrder(btn) {
-      const items = state.cart.map((entry) => ({ id: entry.id, qty: Number(entry.qty || 0) }));
-      const { name, phone, state: region, city, township, address } = state.profile;
-
+      const items = state.cart.map((entry) => ({ id:entry.id, qty:Number(entry.qty || 0) }));
+      const { name, phone, state:region, city, township, address } = state.profile;
+      const quote = getDeliveryQuote(region, city);
       if (!items.length) return showCheckoutError('Your cart is empty.');
       if (!name.trim()) return showCheckoutError('Enter your full name.', 'nameInput');
-      if (!isValidMMPhone(phone)) return showCheckoutError('Enter a valid Myanmar phone number starting with 09.', 'phoneInput');
+      if (!isValidMMPhone(phone)) return showCheckoutError('Enter a valid Myanmar mobile number starting with 09.', 'phoneInput');
       if (!region) return showCheckoutError('Choose your state or region.', 'statePickerBtn');
       if (!city) return showCheckoutError('Choose your city or town.', 'cityPickerBtn');
+      if (!quote.ready) return showCheckoutError(quote.reason || 'A delivery quote is required before payment.');
       if (!township.trim()) return showCheckoutError('Enter your township.', 'townshipInput');
       if (!address.trim()) return showCheckoutError('Enter your full delivery address.', 'addressInput');
       if (!methods().some((method) => method[0] === state.payment)) return showCheckoutError('Choose an available payment method.');
       if (!proof) return showCheckoutError('Upload your successful payment screenshot.');
-
-      save();
-      clearCheckoutError();
-      btn.disabled = true;
-      btn.textContent = 'Placing order…';
-
+      save(); clearCheckoutError(); btn.disabled = true; btn.textContent = 'Placing order…';
       try {
         const bitmap = await createImageBitmap(proof);
         const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = bitmap.width * scale;
-        canvas.height = bitmap.height * scale;
+        const canvas = document.createElement('canvas'); canvas.width = bitmap.width * scale; canvas.height = bitmap.height * scale;
         canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
         const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85));
         if (!blob) throw new Error('Could not prepare the payment screenshot. Please choose another image.');
-
         const file = Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
-        const upload = await fetch(API + '/storage/v1/object/proofs/' + file, {
-          method: 'POST',
-          headers: { apikey: APIKEY, 'Content-Type': 'image/jpeg' },
-          body: blob
-        });
-        if (!upload.ok) {
-          const uploadError = await upload.json().catch(() => null);
-          throw new Error(uploadError?.message || 'Screenshot upload failed. Please try again.');
-        }
-
+        const upload = await fetch(API + '/storage/v1/object/proofs/' + file, { method:'POST', headers:{ apikey:APIKEY, 'Content-Type':'image/jpeg' }, body:blob });
+        if (!upload.ok) { const uploadError = await upload.json().catch(() => null); throw new Error(uploadError?.message || 'Screenshot upload failed. Please try again.'); }
         const response = await fetch(API + '/rest/v1/rpc/place_order', {
-          method: 'POST',
-          headers: { apikey: APIKEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            p_items: items,
-            p_payment: state.payment,
-            p_name: name.trim(),
-            p_phone: phone.trim(),
-            p_address: [address.trim(), township.trim(), city, region].filter(Boolean).join(', '),
-            p_telegram: tg?.initDataUnsafe?.user?.username || '',
-            p_proof: file
+          method:'POST', headers:{ apikey:APIKEY, 'Content-Type':'application/json' },
+          body:JSON.stringify({
+            p_items:items, p_payment:state.payment, p_name:name.trim(), p_phone:phone.trim(),
+            p_address:[address.trim(),township.trim(),city,region].filter(Boolean).join(', '),
+            p_telegram:tg?.initDataUnsafe?.user?.username || '', p_proof:file, p_region:region, p_city:city
           })
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || 'Order failed. Please try again.');
-
-        const lines = items.map((entry) => ({ ...PRODUCTS.find((product) => product.id === entry.id), qty: entry.qty }));
+        const order = typeof data === 'string' ? { code:data } : data;
+        const lines = items.map((entry) => ({ ...PRODUCTS.find((product) => product.id === entry.id), qty:entry.qty }));
+        const subtotal = Number(order.subtotal ?? lines.reduce((sum,item)=>sum+item.price*item.qty,0));
         state.orders.unshift({
-          id: data,
-          date: new Date().toLocaleDateString('en-GB'),
-          status: 'PENDING',
-          payment: state.payment,
-          total: lines.reduce((sum, item) => sum + item.price * item.qty, 0),
-          items: lines.map((item) => `${item.name} ×${item.qty}`)
+          id:order.code || order.order_code || 'Order placed',
+          date:new Date().toLocaleDateString('en-GB'), status:'PENDING', payment:state.payment,
+          subtotal, delivery_fee:Number(order.delivery_fee || 0), delivery_zone:order.delivery_zone || quote.zone,
+          delivery_min_days:order.eta_min_days ?? quote.etaMin, delivery_max_days:order.eta_max_days ?? quote.etaMax,
+          total:Number(order.total ?? (subtotal + Number(order.delivery_fee || 0))),
+          items:lines.map((item)=>item.name + ' ×' + item.qty)
         });
-
-        state.cart = [];
-        proof = null;
-        save();
-        state.tab = 'orders';
-        render(false, true);
-        showToast('Order placed: ' + data);
-        loadProducts();
+        state.cart=[]; proof=null; save(); state.tab='orders'; render(false,true);
+        showToast('Order placed: ' + (order.code || 'success')); loadProducts();
       } catch (error) {
         showCheckoutError(error.message || 'Order failed. Please try again.');
-        btn.disabled = false;
+        btn.disabled=false;
       }
     }
 
-    function showCheckoutError(message, focusId) {
+function showCheckoutError(message, focusId) {
       const errorBox = document.getElementById('checkoutError');
       if (errorBox) errorBox.textContent = message;
       else showToast(message);
@@ -2627,6 +2620,39 @@ button:disabled {
 
     function getCartTotal(items = getCartItems()) {
       return items.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
+    }
+
+
+    function getDeliveryQuote(region, city) {
+      const config = settings.delivery_config && typeof settings.delivery_config === 'object' ? settings.delivery_config : {};
+      if (config.enabled !== true) return { ready:false, reason:'Delivery pricing has not been configured yet. Please contact the shop before paying.' };
+      const norm = (value) => String(value || '').trim().toLowerCase();
+      const zones = Array.isArray(config.zones) ? config.zones : [];
+      const matches = zones.filter((zone) => {
+        const regionMatches = !norm(zone.region) || norm(zone.region) === norm(region);
+        const cities = Array.isArray(zone.cities) ? zone.cities : [];
+        return regionMatches && (!cities.length || cities.some((value) => norm(value) === norm(city)));
+      }).sort((a,b) => {
+        const cityA = Array.isArray(a.cities) && a.cities.length ? 1 : 0;
+        const cityB = Array.isArray(b.cities) && b.cities.length ? 1 : 0;
+        if (cityA !== cityB) return cityB - cityA;
+        return (norm(a.region) ? 1 : 0) - (norm(b.region) ? 1 : 0);
+      });
+      const zone = matches[0] || null;
+      const rawFee = zone?.fee ?? config.default_fee;
+      const fee = rawFee === null || rawFee === undefined || rawFee === '' ? null : Number(rawFee);
+      if (fee === null || !Number.isFinite(fee) || fee < 0) return { ready:false, reason:'A Wepozt delivery fee has not been set for this destination. Please contact the shop.' };
+      const minRaw = zone?.eta_min_days ?? config.default_eta_min_days;
+      const maxRaw = zone?.eta_max_days ?? config.default_eta_max_days;
+      const min = minRaw === null || minRaw === undefined || minRaw === '' ? null : Number(minRaw);
+      const max = maxRaw === null || maxRaw === undefined || maxRaw === '' ? null : Number(maxRaw);
+      return { ready:true, fee, zone:zone?.name || 'Standard delivery', etaMin:Number.isFinite(min)?min:null, etaMax:Number.isFinite(max)?max:null };
+    }
+    function formatDeliveryEta(quote) {
+      if (quote?.etaMin != null && quote?.etaMax != null) return quote.etaMin === quote.etaMax ? quote.etaMin + ' days after dispatch' : quote.etaMin + '–' + quote.etaMax + ' days after dispatch';
+      if (quote?.etaMin != null) return 'From ' + quote.etaMin + ' days after dispatch';
+      if (quote?.etaMax != null) return 'Up to ' + quote.etaMax + ' days after dispatch';
+      return 'To be confirmed';
     }
 
     function getPaymentMethodsLabel() {
@@ -2692,107 +2718,71 @@ button:disabled {
 
     function renderCheckout() {
       const items = getCartItems();
-      const total = getCartTotal(items);
+      const subtotal = getCartTotal(items);
       const profile = state.profile;
+      const quote = getDeliveryQuote(profile.state, profile.city);
+      const deliveryFee = quote.ready ? quote.fee : null;
+      const total = subtotal + (deliveryFee ?? 0);
       const availableMethods = methods();
-
+      const config = settings.delivery_config && typeof settings.delivery_config === 'object' ? settings.delivery_config : {};
+      const containsPreorder = items.some((item) => item.status === 'preorder');
+      const policyNotes = [
+        containsPreorder && config.preorder_message ? ['Pre-order information', config.preorder_message] : null,
+        config.cancellation_policy ? ['Cancellation policy', config.cancellation_policy] : null,
+        config.refund_policy ? ['Refund policy', config.refund_policy] : null
+      ].filter(Boolean);
+      const policyHtml = policyNotes.length
+        ? '<div class="checkout-policy-list">' + policyNotes.map(([label,value]) => '<div><strong>' + esc(label) + '</strong><p>' + esc(value) + '</p></div>').join('') + '</div>'
+        : '';
+      const eta = quote.ready ? formatDeliveryEta(quote) : '';
       if (!items.length) {
-        return `
+        return \`
           <section class="checkout-page">
-            <div class="checkout-page-heading">
-              <button class="page-back-btn" id="backCheckoutBtn" type="button" aria-label="Back to cart">‹</button>
-              <h2>Checkout</h2>
-            </div>
+            <div class="checkout-page-heading"><button class="page-back-btn" id="backCheckoutBtn" type="button" aria-label="Back to cart">‹</button><h2>Checkout</h2></div>
             <div class="empty"><p>Your cart is empty.</p></div>
             <button class="btn-white" type="button" data-tab="catalog">Continue shopping</button>
-          </section>
-        `;
+          </section>\`;
       }
-
-      return `
+      return \`
         <section class="checkout-page">
-          <div class="checkout-page-heading">
-            <button class="page-back-btn" id="backCheckoutBtn" type="button" aria-label="Back to cart">‹</button>
-            <h2>Checkout</h2>
-          </div>
+          <div class="checkout-page-heading"><button class="page-back-btn" id="backCheckoutBtn" type="button" aria-label="Back to cart">‹</button><h2>Checkout</h2></div>
           <div class="checkout-summary-card">
-            ${items.map((item) => `
-              <div class="checkout-summary-line">
-                <span>${item.qty} × ${esc(item.name)}</span>
-                <strong>${fmtMMK(item.price * item.qty)}</strong>
-              </div>
-            `).join('')}
-            <div class="checkout-summary-total"><span>Total</span><strong>${fmtMMK(total)}</strong></div>
+            \${items.map((item) => \`<div class="checkout-summary-line"><span>\${item.qty} × \${esc(item.name)}</span><strong>\${fmtMMK(item.price * item.qty)}</strong></div>\`).join('')}
+            <div class="checkout-summary-line"><span>Items subtotal</span><strong>\${fmtMMK(subtotal)}</strong></div>
+            <div class="checkout-summary-line"><span>Wepozt delivery\${quote.ready ? ' · ' + esc(quote.zone) : ''}</span><strong>\${quote.ready ? fmtMMK(deliveryFee) : 'Not available'}</strong></div>
+            \${quote.ready ? '<div class="checkout-summary-line"><span>Estimated delivery</span><strong>' + esc(eta) + '</strong></div>' : ''}
+            <div class="checkout-summary-total"><span>Total to pay</span><strong>\${quote.ready ? fmtMMK(total) : '—'}</strong></div>
           </div>
           <div class="checkout-delivery-note">
-            <div class="delivery-note-line"><span class="note-icon">♧</span><span>We deliver with Wepozt</span></div>
-            <div class="delivery-note-line delivery-note-emphasis"><span class="note-icon">ⓘ</span><strong>No COD — prepaid via ${esc(getPaymentMethodsLabel())} only</strong></div>
+            <div class="delivery-note-line"><span class="note-icon">♧</span><span>Delivery by Wepozt</span></div>
+            <div class="delivery-note-line delivery-note-emphasis"><span class="note-icon">ⓘ</span><strong>\${quote.ready ? 'Delivery quote confirmed for ' + esc(profile.city) + ' · ' + fmtMMK(deliveryFee) : esc(quote.reason || 'Choose your state and city to calculate delivery.')}</strong></div>
+            <div class="delivery-note-line"><span>No cash on delivery · Prepaid via \${esc(getPaymentMethodsLabel())}</span></div>
           </div>
+          \${policyHtml}
           <div class="checkout-section">
             <h3>Delivery details</h3>
-            <div class="field">
-              <label for="nameInput">Full Name</label>
-              <input id="nameInput" type="text" value="${esc(profile.name)}" placeholder="Your full name" autocomplete="name">
-            </div>
-            <div class="field">
-              <label for="phoneInput">Phone Number</label>
-              <input id="phoneInput" type="tel" value="${esc(profile.phone)}" placeholder="09 xxx xxx xxx" autocomplete="tel">
-              <div id="phoneErr" class="err-text">Enter a valid Myanmar mobile number starting with 09.</div>
-            </div>
-            <div class="field">
-              <label>State / Region</label>
-              <button type="button" class="picker-btn ${profile.state ? '' : 'placeholder'}" id="statePickerBtn">
-                <span>${esc(profile.state || 'Choose your state or region')}</span><span>⌄</span>
-              </button>
-            </div>
-            <div class="field">
-              <label>City / Town</label>
-              <button type="button" class="picker-btn ${profile.city ? '' : 'placeholder'}" id="cityPickerBtn" ${profile.state ? '' : 'disabled'}>
-                <span>${esc(profile.city || (profile.state ? 'Choose your city or town' : 'Choose a state or region first'))}</span><span>⌄</span>
-              </button>
-            </div>
-            <div class="field">
-              <label for="townshipInput">Township</label>
-              <input id="townshipInput" type="text" value="${esc(profile.township)}" placeholder="Enter your township" autocomplete="address-level3">
-            </div>
-            <div class="field">
-              <label for="addressInput">Ward (ရပ်ကွက်), Street, House/Building No., Landmark</label>
-              <textarea id="addressInput" placeholder="Enter your full delivery address" autocomplete="street-address">${esc(profile.address)}</textarea>
-            </div>
+            <div class="field"><label for="nameInput">Full Name</label><input id="nameInput" type="text" value="\${esc(profile.name)}" placeholder="Your full name" autocomplete="name"></div>
+            <div class="field"><label for="phoneInput">Phone Number</label><input id="phoneInput" type="tel" value="\${esc(profile.phone)}" placeholder="09 xxx xxx xxx" autocomplete="tel"><div id="phoneErr" class="err-text">Enter a valid Myanmar mobile number starting with 09.</div></div>
+            <div class="field"><label>State / Region</label><button type="button" class="picker-btn \${profile.state ? '' : 'placeholder'}" id="statePickerBtn"><span>\${esc(profile.state || 'Choose your state or region')}</span><span>⌄</span></button></div>
+            <div class="field"><label>City / Town</label><button type="button" class="picker-btn \${profile.city ? '' : 'placeholder'}" id="cityPickerBtn" \${profile.state ? '' : 'disabled'}><span>\${esc(profile.city || (profile.state ? 'Choose your city or town' : 'Choose a state or region first'))}</span><span>⌄</span></button></div>
+            <div class="field"><label for="townshipInput">Township</label><input id="townshipInput" type="text" value="\${esc(profile.township)}" placeholder="Enter your township" autocomplete="address-level3"></div>
+            <div class="field"><label for="addressInput">Ward (ရပ်ကွက်), Street, House/Building No., Landmark</label><textarea id="addressInput" placeholder="Enter your full delivery address" autocomplete="street-address">\${esc(profile.address)}</textarea></div>
             <p class="checkout-profile-note">Your saved Profile delivery details are filled automatically. Changes here are also saved to your Profile.</p>
           </div>
           <div class="checkout-section">
             <h3>Payment</h3>
-            ${availableMethods.length ? `
-              <div class="pay-row checkout-pay-row">
-                ${availableMethods.map((method) => `<button class="pay-btn ${state.payment === method[0] ? 'active' : ''}" type="button" data-pay="${esc(method[0])}">${esc(method[0])}</button>`).join('')}
-              </div>
-              ${availableMethods.filter((method) => method[0] === state.payment).map((method) => `
-                <div class="payment-instructions">
-                  <p>1. Open ${esc(method[0])} and send <strong>${fmtMMK(total)}</strong> to <strong>${esc(method[1])}</strong> (${esc(method[2])}).</p>
-                  <button type="button" class="copy-payment" data-copy-payment="${esc(method[1])}">Copy number</button>
-                  <p>2. Take a screenshot of the successful payment.</p>
-                  <p>3. Upload the screenshot below and place your order.</p>
-                </div>
-              `).join('')}
-            ` : '<div class="empty"><p>Payment details have not been configured yet. Please contact the shop.</p></div>'}
-            <div class="field">
-              <label>Payment screenshot</label>
-              <label class="proof-upload">
-                <span class="proof-upload-icon" aria-hidden="true">↥</span>
-                <span class="proof-upload-title">${proof ? 'Screenshot selected ✓ · Tap to change' : 'Tap to upload your screenshot'}</span>
-                <span class="proof-upload-hint">${proof ? esc(proof.name || 'Image selected') : 'JPG or PNG image'}</span>
-                <input id="proofInput" type="file" accept="image/*" aria-label="Payment screenshot">
-              </label>
-            </div>
+            \${availableMethods.length && quote.ready ? \`
+              <div class="pay-row checkout-pay-row">\${availableMethods.map((method) => \`<button class="pay-btn \${state.payment === method[0] ? 'active' : ''}" type="button" data-pay="\${esc(method[0])}">\${esc(method[0])}</button>\`).join('')}</div>
+              \${availableMethods.filter((method) => method[0] === state.payment).map((method) => \`<div class="payment-instructions"><p>1. Open \${esc(method[0])} and send <strong>\${fmtMMK(total)}</strong> to <strong>\${esc(method[1])}</strong> (\${esc(method[2])}).</p><button type="button" class="copy-payment" data-copy-payment="\${esc(method[1])}">Copy number</button><p>2. Take a screenshot of the successful payment.</p><p>3. Upload the screenshot below and place your order.</p></div>\`).join('')}
+            \` : '<div class="empty"><p>' + esc(quote.reason || 'Payment and delivery details are not configured yet. Please contact the shop.') + '</p></div>'}
+            <div class="field"><label>Payment screenshot</label><label class="proof-upload"><span class="proof-upload-icon" aria-hidden="true">↥</span><span class="proof-upload-title">\${proof ? 'Screenshot selected ✓ · Tap to change' : 'Tap to upload your screenshot'}</span><span class="proof-upload-hint">\${proof ? esc(proof.name || 'Image selected') : 'JPG or PNG image'}</span><input id="proofInput" type="file" accept="image/*" aria-label="Payment screenshot"></label></div>
             <div id="checkoutError" class="checkout-error" role="alert"></div>
-            <button class="btn-white checkout-place-btn" id="placeOrderBtn" type="button" ${availableMethods.length ? '' : 'disabled'}>Place Order · ${fmtMMK(total)}</button>
+            <button class="btn-white checkout-place-btn" id="placeOrderBtn" type="button" \${availableMethods.length && quote.ready ? '' : 'disabled'}>\${quote.ready ? 'Place Order · ' + fmtMMK(total) : 'Delivery quote required'}</button>
           </div>
-        </section>
-      `;
+        </section>\`;
     }
 
-        function render(focusSearchInput = false, animate = false) {
+function render(focusSearchInput = false, animate = false) {
       const app = document.getElementById('app');
       let html = '';
       if (state.tab === 'home') html = renderHome();
