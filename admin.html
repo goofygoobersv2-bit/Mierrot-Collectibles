@@ -514,7 +514,7 @@ $('hpPreview').onclick = () => {
   try {
     syncHomeInputs();
     localStorage.setItem('mierrot_home_page_preview_v1', JSON.stringify(homeDraft));
-    window.open('./index.html?homePreview=1', '_blank');
+    window.open('./index.html?homePreview=1&ntl-drawer-state=hidden', '_blank');
     $('hpStatus').textContent = 'Opened a private draft preview in a new tab. Customers still see the published page.';
   } catch (e) { $('hpStatus').textContent = 'Could not open preview: ' + e.message; }
 };
