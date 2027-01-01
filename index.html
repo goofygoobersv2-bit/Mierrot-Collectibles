@@ -1304,6 +1304,7 @@ body.product-open{padding-bottom:0}
 
     function switchTab(tab, focusSearchInput = false) {
       haptic('light');
+      if ((tab === 'instock' || tab === 'preorder') && state.filters.availability.length) state.filters.availability = [];
       if (tab !== 'cart' && tab !== 'checkout') state.returnTab = tab;
       state.tab = tab;
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
@@ -1427,8 +1428,8 @@ body.product-open{padding-bottom:0}
       return { brands: unique(productBrand), series: unique(productSeries), types: unique(productType) };
     }
     function getVisibleProducts(mode = 'catalog') {
-      const filters = state.filters;
-      const query = String(state.search || '').trim().toLowerCase();
+      const filters = mode === 'wishlist' ? { brands: [], series: [], types: [], availability: [], minPrice: '', maxPrice: '', closingSoon: false } : state.filters;
+      const query = mode === 'wishlist' ? '' : String(state.search || '').trim().toLowerCase();
       let list = productsForMode(mode).filter((p) => {
         const text = [p.name || '', productSeries(p), productBrand(p), productType(p)].join(' ').toLowerCase();
         if (query && !text.includes(query)) return false;
@@ -2247,6 +2248,11 @@ body.product-open{padding-bottom:0}
     }, { passive: true });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeFilterPanel(); closeGalleryZoom(); }
+      const focusedCard = e.target.closest && e.target.closest('[data-view]');
+      if (focusedCard && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        return openProduct(focusedCard.dataset.view);
+      }
       if (state.tab === 'product' && !document.getElementById('galleryZoomOverlay').classList.contains('open')) {
         if (e.key === 'ArrowRight') setGalleryIndex(state.galleryIndex + 1);
         if (e.key === 'ArrowLeft') setGalleryIndex(state.galleryIndex - 1);
