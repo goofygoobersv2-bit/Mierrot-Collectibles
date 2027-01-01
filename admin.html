@@ -122,6 +122,7 @@ iframe[src*="app.netlify.com"],
 .hp-upload-tile small{color:#a6a39c}
 .hp-empty{padding:18px;border:1px dashed #39393e;border-radius:10px;color:#a6a39c;text-align:center;font-size:12px}
 .hp-featured-list{display:grid;gap:7px;max-height:460px;overflow:auto}
+.hp-featured-item[hidden]{display:none!important}
 .hp-featured-item{display:flex!important;align-items:flex-start;gap:9px;padding:9px;border:1px solid #303034;border-radius:9px;background:#151518}
 .hp-featured-item input{flex:0 0 16px;width:16px;height:16px;margin-top:2px;accent-color:#b99aef}
 .hp-featured-item span{display:grid;gap:3px;min-width:0}
@@ -323,9 +324,10 @@ function renderHomeManager() {
 
   const featured = new Set(homeDraft.featured_product_ids.map(String));
   const query = String($('hpFeaturedSearch')?.value || '').trim().toLowerCase();
-  $('hpFeaturedList').innerHTML = products.filter((p) => !query || [p.name, p.series, p.category, p.details?.['Brand / Studio']].join(' ').toLowerCase().includes(query))
-    .map((p) => '<label class="hp-featured-item"><input type="checkbox" data-hp-featured value="' + hpEscape(p.id) + '" ' + (featured.has(String(p.id)) ? 'checked' : '') + '><span><strong>' + hpEscape(p.name) + '</strong><small>' + hpEscape([p.series, p.details?.['Brand / Studio'], Number(p.price || 0).toLocaleString('en-US') + ' MMK'].filter(Boolean).join(' · ')) + '</small></span></label>').join('')
-    || '<div class="hp-empty">No matching figures found.</div>';
+  $('hpFeaturedList').innerHTML = products.map((p) => {
+    const searchable = [p.name, p.series, p.category, p.details?.['Brand / Studio']].join(' ').toLowerCase();
+    return '<label class="hp-featured-item" data-search="' + hpEscape(searchable) + '" ' + (query && !searchable.includes(query) ? 'hidden' : '') + '><input type="checkbox" data-hp-featured value="' + hpEscape(p.id) + '" ' + (featured.has(String(p.id)) ? 'checked' : '') + '><span><strong>' + hpEscape(p.name) + '</strong><small>' + hpEscape([p.series, p.details?.['Brand / Studio'], Number(p.price || 0).toLocaleString('en-US') + ' MMK'].filter(Boolean).join(' · ')) + '</small></span></label>';
+  }).join('') || '<div class="hp-empty">No figures available yet.</div>';
 
   $('hpSections').innerHTML = homeDraft.sections.map((section, index) =>
     '<div class="hp-section-row" data-hp-section-id="' + hpEscape(section.id) + '">' +
@@ -517,10 +519,10 @@ $('hpPreview').onclick = () => {
   } catch (e) { $('hpStatus').textContent = 'Could not open preview: ' + e.message; }
 };
 $('hpFeaturedSearch').oninput = () => {
-  const selected = new Set([...$('hpFeaturedList').querySelectorAll('[data-hp-featured]:checked')].map((x) => x.value));
-  homeDraft.featured_product_ids = [...selected];
-  renderHomeManager();
-  $('hpFeaturedSearch').focus();
+  const query = $('hpFeaturedSearch').value.trim().toLowerCase();
+  $('hpFeaturedList').querySelectorAll('.hp-featured-item').forEach((row) => {
+    row.hidden = !!query && !String(row.dataset.search || '').includes(query);
+  });
 };
 $('hpBanners').addEventListener('change', async (event) => {
   const input = event.target.closest('[data-hp-file]');
