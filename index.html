@@ -797,6 +797,89 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .err-text, #phoneErr { color: #b42318 !important; }
 @media (min-width: 680px) { .container { max-width: 760px; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; } }
+
+
+/* MIERROT — DARK CHARCOAL / BLACK THEME */
+:root { color-scheme:dark !important; --bg:#0c0c0e !important; --surface:#1b1b1e !important; --surface-2:#242427 !important; --border:#303034 !important; --text:#f4f3ef !important; --muted:#a3a2a0 !important; --accent:#e9e5dc !important; --white:#eeeae2 !important; }
+html,body { background:#0c0c0e !important; color:#f4f3ef !important; color-scheme:dark !important; }
+.header { background:rgba(12,12,14,.96) !important; color:#f4f3ef !important; border-bottom-color:#303034 !important; }
+.hero,.cat-card,.prod-card,.order-card,.profile-card,.stats-grid,.empty,.sheet,.checkout-summary-card,.checkout-delivery-note,.cart-product,.cart-total-card,.payment-instructions,.payment-account { background:#1b1b1e !important; color:#f4f3ef !important; border-color:#303034 !important; }
+.hero h1,.hero .terms,.prod-name,.prod-price,.cat-card h3,.sheet-head h3,.page-head h2 { color:#f4f3ef !important; }
+.hero p,.prod-series,.cat-card span,.empty p { color:#a3a2a0 !important; }
+.btn-white,.add-btn { background:#eeeae2 !important; color:#141416 !important; border-color:#eeeae2 !important; }
+.search-input,.picker-search,.field input,.field textarea,.picker-btn,.picker-option { background:#1b1b1e !important; color:#f4f3ef !important; border-color:#38383d !important; }
+.search-input::placeholder,.field input::placeholder,.field textarea::placeholder { color:#858487 !important; }
+.filter-pill,.pay-btn,.qty-btn,.copy-payment { background:#232326 !important; color:#d8d6d0 !important; border-color:#38383d !important; }
+.filter-pill.active,.pay-btn.active,.picker-option.selected { background:#eeeae2 !important; color:#141416 !important; border-color:#eeeae2 !important; }
+.bottom-nav { background:rgba(12,12,14,.97) !important; border-top-color:#303034 !important; }
+.nav-btn { color:#99989a !important; } .nav-btn.active { color:#f4f3ef !important; }
+.overlay { background:rgba(0,0,0,.76) !important; }
+.proof-upload { background:#1b1b1e !important; color:#f4f3ef !important; border-color:#55545a !important; }
+.proof-upload-title,.proof-upload-icon { color:#f4f3ef !important; } .proof-upload-hint { color:#a3a2a0 !important; }
+.toast { background:#eeeae2 !important; color:#141416 !important; }
+.err-text,#phoneErr,.checkout-error { color:#ee8d87 !important; }
+.cart-page,.checkout-page { max-width:760px; margin:0 auto; padding:8px 0 30px; }
+.cart-page-heading,.checkout-page-heading { display:flex; align-items:center; gap:18px; margin:8px 0 28px; }
+.cart-page-heading h2,.checkout-page-heading h2 { margin:0; font-size:clamp(27px,6vw,34px); font-weight:800; letter-spacing:-.04em; color:#f4f3ef !important; }
+.cart-page-heading span { display:block; color:#a3a2a0; font-size:15px; margin-top:3px; }
+.page-back-btn { flex:0 0 58px; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; padding:0; border:1px solid #303034; background:#1b1b1e; color:#f4f3ef; font-size:38px; line-height:1; font-weight:300; }
+.cart-products { display:grid; gap:18px; }
+.cart-product { display:grid; grid-template-columns:120px minmax(0,1fr); gap:18px; padding:18px; border:1px solid #303034; border-radius:24px; background:#1b1b1e; }
+.cart-product-image { width:100%; aspect-ratio:1; overflow:hidden; border-radius:18px; display:grid; place-items:center; background:#242427; color:#a3a2a0; }
+.cart-product-image img { width:100%; height:100%; object-fit:cover; display:block; }
+.cart-product-info { min-width:0; display:flex; flex-direction:column; gap:8px; }
+.cart-product-info h3 { margin:2px 0 0; font-size:20px; line-height:1.2; font-weight:800; color:#f4f3ef; overflow-wrap:anywhere; }
+.cart-product-info > strong { color:#f4f3ef; font-size:18px; font-weight:800; }
+.cart-product-stock { color:#a3a2a0; font-size:14px; line-height:1.35; }
+.cart-product-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; }
+.cart-product-controls .qty-ctrl { display:flex; align-items:center; gap:14px; padding:8px 12px; border-radius:999px; background:#242427; }
+.cart-product-controls .qty-ctrl span { min-width:18px; text-align:center; color:#f4f3ef; font-weight:800; }
+.cart-product-controls .qty-btn { width:32px; height:32px; border-radius:50%; font-size:22px; }
+.cart-product-controls .qty-btn:disabled { opacity:.28; }
+.cart-remove-btn { border:0; background:transparent; color:#a3a2a0; padding:8px; font-size:19px; }
+.checkout-delivery-note { display:grid; gap:12px; margin:28px 0; padding:22px 24px; border:1px solid #303034; border-radius:22px; background:#1b1b1e; font-size:16px; }
+.delivery-note-line { display:flex; align-items:flex-start; gap:12px; color:#a3a2a0; line-height:1.45; }
+.delivery-note-emphasis { color:#f4f3ef; } .note-icon { flex:0 0 22px; font-size:19px; line-height:1.2; text-align:center; }
+.cart-total-card { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:24px; margin:26px 0 20px; border:1px solid #303034; border-radius:22px; background:#1b1b1e; color:#a3a2a0; font-size:18px; }
+.cart-total-card strong { color:#f4f3ef; font-size:clamp(25px,5vw,32px); font-weight:900; letter-spacing:-.035em; }
+.cart-checkout-btn { width:100%; min-height:62px; font-size:20px; }
+.checkout-page-heading { margin-bottom:26px; } .checkout-page-heading h2 { flex:1; }
+.checkout-summary-card { border:1px solid #303034; border-radius:22px; padding:20px 22px; background:#1b1b1e; margin-bottom:24px; }
+.checkout-summary-line { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:5px 0 18px; color:#f4f3ef; font-size:16px; line-height:1.4; }
+.checkout-summary-line strong { white-space:nowrap; font-weight:800; }
+.checkout-summary-total { border-top:1px solid #38383d; padding-top:18px; margin-top:2px; display:flex; justify-content:space-between; align-items:center; color:#a3a2a0; font-size:17px; }
+.checkout-summary-total strong { color:#f4f3ef; font-size:28px; font-weight:900; }
+.checkout-section { margin:28px 0 24px; } .checkout-section h3 { margin:0 0 18px; color:#f4f3ef; font-size:22px; font-weight:800; letter-spacing:-.025em; }
+.checkout-page .field { margin-bottom:17px; } .checkout-page .field label { display:block; color:#f4f3ef; font-size:15px; font-weight:650; margin-bottom:8px; }
+.checkout-page .field input,.checkout-page .field textarea,.checkout-page .picker-btn { width:100%; min-height:62px; padding:15px 18px; border-radius:18px; background:#1b1b1e !important; border:1px solid #38383d !important; color:#f4f3ef !important; font-size:16px; font-family:inherit; }
+.checkout-page .field textarea { min-height:132px; resize:vertical; }
+.checkout-page .picker-btn { text-align:left; display:flex; justify-content:space-between; align-items:center; }
+.checkout-page .picker-btn:disabled { opacity:.42; } .checkout-profile-note { color:#a3a2a0; font-size:12px; margin:2px 0 0; }
+.checkout-pay-row { gap:12px; margin:0 0 16px; } .checkout-pay-row .pay-btn { min-height:60px; border-radius:18px; font-size:16px; }
+.checkout-page .payment-instructions { margin:0 0 20px; padding:18px 20px; border:1px solid #303034; border-radius:20px; background:#1b1b1e; color:#a3a2a0; font-size:14px; line-height:1.55; }
+.checkout-page .payment-instructions p { margin:0 0 12px; } .checkout-page .payment-instructions p:last-of-type { margin-bottom:0; }
+.checkout-page .copy-payment { border:1px solid #38383d; background:#242427; color:#f4f3ef; border-radius:999px; padding:8px 14px; font-weight:700; margin:0 0 12px; }
+.checkout-page .proof-upload { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:145px; padding:20px; gap:8px; overflow:hidden; border:1px dashed #55545a; border-radius:20px; background:#1b1b1e; text-align:center; cursor:pointer; }
+.checkout-page .proof-upload-icon { font-size:32px; line-height:1; color:#a3a2a0; }
+.checkout-page .proof-upload-title { color:#f4f3ef; font-weight:700; } .checkout-page .proof-upload-hint { color:#a3a2a0; font-size:12px; }
+.checkout-page .proof-upload input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.checkout-error { min-height:0; color:#ee8d87; font-size:13px; margin:0 0 10px; } .checkout-error:not(:empty) { min-height:20px; }
+.checkout-place-btn { width:100%; min-height:62px; border-radius:999px; font-size:18px; } .checkout-place-btn:disabled { opacity:.4; }
+@media(max-width:560px) {
+  .cart-page,.checkout-page { padding-top:4px; }
+  .cart-page-heading,.checkout-page-heading { gap:14px; margin:6px 0 22px; }
+  .page-back-btn { flex-basis:52px; width:52px; height:52px; font-size:34px; }
+  .cart-product { grid-template-columns:104px minmax(0,1fr); gap:14px; padding:14px; border-radius:20px; }
+  .cart-product-image { border-radius:14px; } .cart-product-info h3 { font-size:17px; }
+  .cart-product-info > strong { font-size:16px; } .cart-product-stock { font-size:12px; }
+  .cart-product-controls .qty-ctrl { gap:10px; padding:6px 9px; } .cart-product-controls .qty-btn { width:28px; height:28px; }
+  .checkout-delivery-note { padding:18px; border-radius:18px; font-size:14px; }
+  .cart-total-card { padding:20px; border-radius:18px; } .checkout-summary-card { padding:17px; border-radius:18px; }
+  .checkout-summary-line { font-size:14px; }
+  .checkout-page .field input,.checkout-page .field textarea,.checkout-page .picker-btn { min-height:58px; border-radius:16px; }
+}
+iframe#nl-badge-frame { display:none !important; }
+
 </style>
 </head>
 <body>
@@ -837,16 +920,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
       <span>Profile</span>
     </button>
   </nav>
-
-  <div class="overlay" id="cartOverlay">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3>Your Cart</h3>
-        <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close">✕</button>
-      </div>
-      <div id="cartContent"></div>
-    </div>
-  </div>
 
   <div class="overlay" id="pickerOverlay">
     <div class="sheet">
@@ -959,6 +1032,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
     const savedProfile = readStorage('bebop_profile', {});
     const state = {
       tab: 'catalog',
+      returnTab: 'catalog',
       search: '',
       orderFilter: 'ALL',
       payment: 'KBZPay',
@@ -1064,6 +1138,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 
     function switchTab(tab, focusSearchInput = false) {
       haptic('light');
+      if (tab !== 'cart' && tab !== 'checkout') state.returnTab = tab;
       state.tab = tab;
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
       render(focusSearchInput, true);
@@ -1091,18 +1166,22 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
       item.qty += delta;
       if (item.qty <= 0) state.cart = state.cart.filter((i) => i.id !== id);
       save();
-      renderCart();
+      render();
     }
 
     function openCart() {
       haptic('light');
-      renderCart();
-      document.getElementById('cartOverlay').classList.add('open');
+      if (state.tab !== 'cart' && state.tab !== 'checkout') state.returnTab = state.tab;
+      state.tab = 'cart';
+      render(false, true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function closeCart() {
       haptic('light');
-      document.getElementById('cartOverlay').classList.remove('open');
+      state.tab = state.returnTab || 'catalog';
+      render(false, true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function openPickerSheet(title, items, selected, onSelect, placeholder) {
@@ -1271,41 +1350,102 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
     const methods = () => [['KBZPay', settings.kbz_phone, settings.kbz_name], ['WavePay', settings.wave_phone, settings.wave_name]].filter((m) => m[1]);
 
     async function placeOrder(btn) {
-      const items = state.cart.map((c) => ({ id: c.id, qty: c.qty }));
-      const { name, phone, township, city, address } = state.profile;
-      if (!items.length) return;
-      if (!name.trim() || !isValidMMPhone(phone) || !township || !address.trim()) {
-        closeCart(); switchTab('profile');
-        return showToast('Add name, phone, township and address');
-      }
-      if (!methods().some((m) => m[0] === state.payment)) return showToast('Choose a payment method');
-      if (!proof) return showToast('Attach your payment screenshot');
-      btn.disabled = true; btn.textContent = 'Placing order…';
+      const items = state.cart.map((entry) => ({ id: entry.id, qty: Number(entry.qty || 0) }));
+      const { name, phone, state: region, city, township, address } = state.profile;
+
+      if (!items.length) return showCheckoutError('Your cart is empty.');
+      if (!name.trim()) return showCheckoutError('Enter your full name.', 'nameInput');
+      if (!isValidMMPhone(phone)) return showCheckoutError('Enter a valid Myanmar phone number starting with 09.', 'phoneInput');
+      if (!region) return showCheckoutError('Choose your state or region.', 'statePickerBtn');
+      if (!city) return showCheckoutError('Choose your city or town.', 'cityPickerBtn');
+      if (!township.trim()) return showCheckoutError('Enter your township.', 'townshipInput');
+      if (!address.trim()) return showCheckoutError('Enter your full delivery address.', 'addressInput');
+      if (!methods().some((method) => method[0] === state.payment)) return showCheckoutError('Choose an available payment method.');
+      if (!proof) return showCheckoutError('Upload your successful payment screenshot.');
+
+      save();
+      clearCheckoutError();
+      btn.disabled = true;
+      btn.textContent = 'Placing order…';
+
       try {
-        const bmp = await createImageBitmap(proof), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-        const canvas = document.createElement('canvas'); canvas.width = bmp.width * k; canvas.height = bmp.height * k;
-        canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        const bitmap = await createImageBitmap(proof);
+        const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width * scale;
+        canvas.height = bitmap.height * scale;
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
         const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85));
+        if (!blob) throw new Error('Could not prepare the payment screenshot. Please choose another image.');
+
         const file = Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
-        const up = await fetch(API + '/storage/v1/object/proofs/' + file, { method: 'POST', headers: { apikey: APIKEY, 'Content-Type': 'image/jpeg' }, body: blob });
-        if (!up.ok) throw new Error('Screenshot upload failed');
-        const res = await fetch(API + '/rest/v1/rpc/place_order', { method: 'POST', headers: { apikey: APIKEY, 'Content-Type': 'application/json' }, body: JSON.stringify({
-          p_items: items, p_payment: state.payment, p_name: name, p_phone: phone.trim(), p_address: [address, township, city, state.profile.state].join(', '),
-          p_telegram: tg?.initDataUnsafe?.user?.username || '', p_proof: file }) });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.message || 'Order failed');
-        const lines = items.map((i) => ({ ...PRODUCTS.find((p) => p.id === i.id), qty: i.qty }));
-        state.orders.unshift({ id: data, date: new Date().toLocaleDateString('en-GB'), status: 'PENDING', payment: state.payment,
-          total: lines.reduce((s, i) => s + i.price * i.qty, 0), items: lines.map((i) => `${i.name} ×${i.qty}`) });
-        state.cart = []; proof = null; save(); closeCart(); switchTab('orders');
+        const upload = await fetch(API + '/storage/v1/object/proofs/' + file, {
+          method: 'POST',
+          headers: { apikey: APIKEY, 'Content-Type': 'image/jpeg' },
+          body: blob
+        });
+        if (!upload.ok) {
+          const uploadError = await upload.json().catch(() => null);
+          throw new Error(uploadError?.message || 'Screenshot upload failed. Please try again.');
+        }
+
+        const response = await fetch(API + '/rest/v1/rpc/place_order', {
+          method: 'POST',
+          headers: { apikey: APIKEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            p_items: items,
+            p_payment: state.payment,
+            p_name: name.trim(),
+            p_phone: phone.trim(),
+            p_address: [address.trim(), township.trim(), city, region].filter(Boolean).join(', '),
+            p_telegram: tg?.initDataUnsafe?.user?.username || '',
+            p_proof: file
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Order failed. Please try again.');
+
+        const lines = items.map((entry) => ({ ...PRODUCTS.find((product) => product.id === entry.id), qty: entry.qty }));
+        state.orders.unshift({
+          id: data,
+          date: new Date().toLocaleDateString('en-GB'),
+          status: 'PENDING',
+          payment: state.payment,
+          total: lines.reduce((sum, item) => sum + item.price * item.qty, 0),
+          items: lines.map((item) => `${item.name} ×${item.qty}`)
+        });
+
+        state.cart = [];
+        proof = null;
+        save();
+        state.tab = 'orders';
+        render(false, true);
         showToast('Order placed: ' + data);
         loadProducts();
-      } catch (err) {
-        showToast(err.message); renderCart();
+      } catch (error) {
+        showCheckoutError(error.message || 'Order failed. Please try again.');
+        btn.disabled = false;
       }
     }
-    document.addEventListener('change', (e) => {
-      if (e.target.id === 'proofInput') { proof = e.target.files[0] || null; renderCart(); }
+
+    function showCheckoutError(message, focusId) {
+      const errorBox = document.getElementById('checkoutError');
+      if (errorBox) errorBox.textContent = message;
+      else showToast(message);
+      if (focusId) document.getElementById(focusId)?.focus();
+      haptic('heavy');
+    }
+
+    function clearCheckoutError() {
+      const errorBox = document.getElementById('checkoutError');
+      if (errorBox) errorBox.textContent = '';
+    }
+
+        document.addEventListener('change', (e) => {
+      if (e.target.id === 'proofInput') {
+        proof = e.target.files[0] || null;
+        render();
+      }
     });
     document.addEventListener('click', (e) => {
       const copyButton = e.target.closest('[data-copy-payment]');
@@ -1320,55 +1460,181 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
       }
     });
 
+    function getCartItems() {
+      return state.cart.map((entry) => {
+        const product = PRODUCTS.find((item) => item.id === entry.id);
+        return product ? { ...product, qty: Number(entry.qty || 0) } : null;
+      }).filter((item) => item && item.qty > 0);
+    }
+
+    function getCartTotal(items = getCartItems()) {
+      return items.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
+    }
+
+    function getPaymentMethodsLabel() {
+      const labels = methods().map((method) => method[0]);
+      return labels.length ? labels.join(' / ') : 'payment details are being set up';
+    }
+
     function renderCart() {
-      const items = state.cart.map((c) => {
-        const p = PRODUCTS.find((x) => x.id === c.id);
-        return p ? { ...p, qty: Number(c.qty || 0) } : null;
-      }).filter((x) => x && x.qty > 0);
+      const items = getCartItems();
+      const count = items.reduce((sum, item) => sum + item.qty, 0);
+      const total = getCartTotal(items);
 
       if (!items.length) {
-        document.getElementById('cartContent').innerHTML = '<div class="empty"><p>Your cart is empty.</p></div>';
-        return;
+        return `
+          <section class="cart-page">
+            <div class="cart-page-heading">
+              <button class="page-back-btn" id="backCartBtn" type="button" aria-label="Back">‹</button>
+              <div><h2>My cart</h2><span>0 items</span></div>
+            </div>
+            <div class="empty"><p>Your cart is empty.</p></div>
+            <button class="btn-white" type="button" data-tab="catalog">Continue shopping</button>
+          </section>
+        `;
       }
 
-      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById('cartContent').innerHTML = `
-        ${items.map((i) => `
-          <div class="cart-item">
-            <div><div style="font-weight:800;font-size:14px">${esc(i.name)}</div><div style="color:var(--muted);font-size:12px">${fmtMMK(i.price)} each</div></div>
-            <div class="qty-ctrl">
-              <button class="qty-btn" type="button" data-qty-id="${esc(i.id)}" data-delta="-1">−</button>
-              <span style="min-width:18px;text-align:center;font-weight:800">${i.qty}</span>
-              <button class="qty-btn" type="button" data-qty-id="${esc(i.id)}" data-delta="1">+</button>
-            </div>
+      return `
+        <section class="cart-page">
+          <div class="cart-page-heading">
+            <button class="page-back-btn" id="backCartBtn" type="button" aria-label="Back">‹</button>
+            <div><h2>My cart</h2><span>${count} ${count === 1 ? 'item' : 'items'}</span></div>
           </div>
-        `).join('')}
-        <div class="pay-row">
-          ${methods().map((m) => `<button class="pay-btn ${state.payment === m[0] ? 'active' : ''}" type="button" data-pay="${m[0]}">${m[0]}</button>`).join('')}
-        </div>
-        ${methods().filter((m) => m[0] === state.payment).map((m) => `
-          <div class="payment-instructions">
-            <p>1. Open ${esc(m[0])} and send <strong>${fmtMMK(total)}</strong> to the account below.</p>
-            <div class="payment-account">
-              <div><strong>${esc(m[1])}</strong><span>${esc(m[2])}</span></div>
-              <button type="button" class="copy-payment" data-copy-payment="${esc(m[1])}">Copy</button>
-            </div>
-            <p>2. Take a screenshot of the successful payment.</p>
-            <p>3. Upload your screenshot below and place your order.</p>
+          <div class="cart-products">
+            ${items.map((item) => `
+              <article class="cart-product">
+                <div class="cart-product-image">
+                  ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy">` : '<span>Figure</span>'}
+                </div>
+                <div class="cart-product-info">
+                  <h3>${esc(item.name)}</h3>
+                  <strong>${fmtMMK(item.price)}</strong>
+                  <span class="cart-product-stock">${item.quantity == null ? (item.status === 'preorder' ? 'Pre-order' : 'Available') : item.quantity <= item.qty ? "That's all we have left." : `${item.quantity} left in stock`}</span>
+                  <div class="cart-product-controls">
+                    <div class="qty-ctrl">
+                      <button class="qty-btn" type="button" data-qty-id="${esc(item.id)}" data-delta="-1" aria-label="Decrease quantity">−</button>
+                      <span>${item.qty}</span>
+                      <button class="qty-btn" type="button" data-qty-id="${esc(item.id)}" data-delta="1" aria-label="Increase quantity" ${item.quantity != null && item.qty >= item.quantity ? 'disabled' : ''}>＋</button>
+                    </div>
+                    <button class="cart-remove-btn" type="button" data-remove-id="${esc(item.id)}" aria-label="Remove ${esc(item.name)}">♧</button>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
           </div>
-        `).join('') || '<p>Payment is not set up yet.</p>'}
-        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin:12px 0 16px"><span>Total</span><span>${fmtMMK(total)}</span></div>
-        <label class="proof-upload">
-          <span class="proof-upload-icon" aria-hidden="true">↑</span>
-          <span class="proof-upload-title">${proof ? 'Screenshot selected ✓ · Tap to change' : 'Tap to upload your screenshot'}</span>
-          <span class="proof-upload-hint">JPG or PNG image</span>
-          <input id="proofInput" type="file" accept="image/*" aria-label="Payment screenshot">
-        </label>
-        <button class="btn-white" id="checkoutBtn" type="button">Place order</button>
+          <div class="checkout-delivery-note">
+            <div class="delivery-note-line"><span class="note-icon">♧</span><span>We deliver with Wepoz</span></div>
+            <div class="delivery-note-line delivery-note-emphasis"><span class="note-icon">ⓘ</span><strong>No COD — prepaid via ${esc(getPaymentMethodsLabel())} only</strong></div>
+          </div>
+          <div class="cart-total-card"><span>Total</span><strong>${fmtMMK(total)}</strong></div>
+          <button class="btn-white cart-checkout-btn" id="checkoutBtn" type="button">Checkout</button>
+        </section>
       `;
     }
 
-    function render(focusSearchInput = false, animate = false) {
+    function renderCheckout() {
+      const items = getCartItems();
+      const total = getCartTotal(items);
+      const profile = state.profile;
+      const availableMethods = methods();
+
+      if (!items.length) {
+        return `
+          <section class="checkout-page">
+            <div class="checkout-page-heading">
+              <button class="page-back-btn" id="backCheckoutBtn" type="button" aria-label="Back to cart">‹</button>
+              <h2>Checkout</h2>
+            </div>
+            <div class="empty"><p>Your cart is empty.</p></div>
+            <button class="btn-white" type="button" data-tab="catalog">Continue shopping</button>
+          </section>
+        `;
+      }
+
+      return `
+        <section class="checkout-page">
+          <div class="checkout-page-heading">
+            <button class="page-back-btn" id="backCheckoutBtn" type="button" aria-label="Back to cart">‹</button>
+            <h2>Checkout</h2>
+          </div>
+          <div class="checkout-summary-card">
+            ${items.map((item) => `
+              <div class="checkout-summary-line">
+                <span>${item.qty} × ${esc(item.name)}</span>
+                <strong>${fmtMMK(item.price * item.qty)}</strong>
+              </div>
+            `).join('')}
+            <div class="checkout-summary-total"><span>Total</span><strong>${fmtMMK(total)}</strong></div>
+          </div>
+          <div class="checkout-delivery-note">
+            <div class="delivery-note-line"><span class="note-icon">♧</span><span>We deliver with Wepoz</span></div>
+            <div class="delivery-note-line delivery-note-emphasis"><span class="note-icon">ⓘ</span><strong>No COD — prepaid via ${esc(getPaymentMethodsLabel())} only</strong></div>
+          </div>
+          <div class="checkout-section">
+            <h3>Delivery details</h3>
+            <div class="field">
+              <label for="nameInput">Full Name</label>
+              <input id="nameInput" type="text" value="${esc(profile.name)}" placeholder="Your full name" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="phoneInput">Phone Number</label>
+              <input id="phoneInput" type="tel" value="${esc(profile.phone)}" placeholder="09 xxx xxx xxx" autocomplete="tel">
+              <div id="phoneErr" class="err-text">Enter a valid Myanmar mobile number starting with 09.</div>
+            </div>
+            <div class="field">
+              <label>State / Region</label>
+              <button type="button" class="picker-btn ${profile.state ? '' : 'placeholder'}" id="statePickerBtn">
+                <span>${esc(profile.state || 'Choose your state or region')}</span><span>⌄</span>
+              </button>
+            </div>
+            <div class="field">
+              <label>City / Town</label>
+              <button type="button" class="picker-btn ${profile.city ? '' : 'placeholder'}" id="cityPickerBtn" ${profile.state ? '' : 'disabled'}>
+                <span>${esc(profile.city || (profile.state ? 'Choose your city or town' : 'Choose a state or region first'))}</span><span>⌄</span>
+              </button>
+            </div>
+            <div class="field">
+              <label for="townshipInput">Township</label>
+              <input id="townshipInput" type="text" value="${esc(profile.township)}" placeholder="Enter your township" autocomplete="address-level3">
+            </div>
+            <div class="field">
+              <label for="addressInput">Ward (ရပ်ကွက်), Street, House/Building No., Landmark</label>
+              <textarea id="addressInput" placeholder="Enter your full delivery address" autocomplete="street-address">${esc(profile.address)}</textarea>
+            </div>
+            <p class="checkout-profile-note">Your saved Profile delivery details are filled automatically. Changes here are also saved to your Profile.</p>
+          </div>
+          <div class="checkout-section">
+            <h3>Payment</h3>
+            ${availableMethods.length ? `
+              <div class="pay-row checkout-pay-row">
+                ${availableMethods.map((method) => `<button class="pay-btn ${state.payment === method[0] ? 'active' : ''}" type="button" data-pay="${esc(method[0])}">${esc(method[0])}</button>`).join('')}
+              </div>
+              ${availableMethods.filter((method) => method[0] === state.payment).map((method) => `
+                <div class="payment-instructions">
+                  <p>1. Open ${esc(method[0])} and send <strong>${fmtMMK(total)}</strong> to <strong>${esc(method[1])}</strong> (${esc(method[2])}).</p>
+                  <button type="button" class="copy-payment" data-copy-payment="${esc(method[1])}">Copy number</button>
+                  <p>2. Take a screenshot of the successful payment.</p>
+                  <p>3. Upload the screenshot below and place your order.</p>
+                </div>
+              `).join('')}
+            ` : '<div class="empty"><p>Payment details have not been configured yet. Please contact the shop.</p></div>'}
+            <div class="field">
+              <label>Payment screenshot</label>
+              <label class="proof-upload">
+                <span class="proof-upload-icon" aria-hidden="true">↥</span>
+                <span class="proof-upload-title">${proof ? 'Screenshot selected ✓ · Tap to change' : 'Tap to upload your screenshot'}</span>
+                <span class="proof-upload-hint">${proof ? esc(proof.name || 'Image selected') : 'JPG or PNG image'}</span>
+                <input id="proofInput" type="file" accept="image/*" aria-label="Payment screenshot">
+              </label>
+            </div>
+            <div id="checkoutError" class="checkout-error" role="alert"></div>
+            <button class="btn-white checkout-place-btn" id="placeOrderBtn" type="button" ${availableMethods.length ? '' : 'disabled'}>Place Order · ${fmtMMK(total)}</button>
+          </div>
+        </section>
+      `;
+    }
+
+        function render(focusSearchInput = false, animate = false) {
       const app = document.getElementById('app');
       let html = '';
       if (state.tab === 'catalog') html = renderCatalog();
@@ -1376,8 +1642,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
       else if (state.tab === 'preorder') html = renderStockTab('preorder', 'Pre-Order');
       else if (state.tab === 'orders') html = renderOrders();
       else if (state.tab === 'profile') html = renderProfile();
+      else if (state.tab === 'cart') html = renderCart();
+      else if (state.tab === 'checkout') html = renderCheckout();
 
       app.innerHTML = `<div class="${animate ? 'tab-enter' : ''}">${html}</div>`;
+      document.querySelectorAll('.nav-btn').forEach((button) => button.classList.toggle('active', button.dataset.tab === state.tab));
 
       if (focusSearchInput) {
         const inp = document.getElementById('searchInput');
@@ -1391,7 +1660,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 
       if (e.target.closest('#searchBtn')) return switchTab('catalog', true);
       if (e.target.closest('#cartBtn')) return openCart();
-      if (e.target.closest('#closeCartBtn') || e.target.id === 'cartOverlay') return closeCart();
       if (e.target.closest('#closePickerBtn') || e.target.id === 'pickerOverlay') return closePicker();
 
       const addBtn = e.target.closest('[data-add-id]');
@@ -1404,10 +1672,19 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
       if (payBtn) {
         haptic('light');
         state.payment = payBtn.dataset.pay;
-        return renderCart();
+        save();
+        return render();
       }
 
-      if (e.target.closest('#checkoutBtn')) return placeOrder(e.target.closest('#checkoutBtn'));
+      if (e.target.closest('#checkoutBtn')) {
+        if (!getCartItems().length) return showToast('Your cart is empty.');
+        state.tab = 'checkout';
+        save();
+        render(false, true);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+      if (e.target.closest('#placeOrderBtn')) return placeOrder(e.target.closest('#placeOrderBtn'));
 
       const filterBtn = e.target.closest('[data-filter]');
       if (filterBtn) {
@@ -1473,6 +1750,25 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
       }
     });
 
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#backCartBtn')) {
+        closeCart();
+        return;
+      }
+      if (e.target.closest('#backCheckoutBtn')) {
+        state.tab = 'cart';
+        render(false, true);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+      const removeButton = e.target.closest('[data-remove-id]');
+      if (removeButton) {
+        state.cart = state.cart.filter((entry) => entry.id !== removeButton.dataset.removeId);
+        save();
+        render();
+      }
+    });
+
     document.addEventListener('input', (e) => {
       if (e.target.id === 'searchInput') {
         state.search = e.target.value;
@@ -1487,6 +1783,15 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
         state.profile.phone = e.target.value;
       } else if (e.target.id === 'addressInput') {
         state.profile.address = e.target.value;
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (state.tab !== 'checkout') return;
+      if (e.target.id === 'townshipInput') state.profile.township = e.target.value;
+      if (['nameInput', 'phoneInput', 'townshipInput', 'addressInput'].includes(e.target.id)) {
+        save();
+        clearCheckoutError();
       }
     });
 
