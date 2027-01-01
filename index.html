@@ -1028,17 +1028,41 @@ body.product-open{padding-bottom:0}
 }
 
 
-<style id="hide-netlify-preview-ui">
-  /* Netlify badge, Drawer iframe, and the injected Deploy Preview wrapper */
-  iframe#nl-badge-frame,
-  iframe[src*="app.netlify.com"],
-  [data-netlify-deploy-id] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-</style>
+
+/* Netlify badge and Deploy Preview UI (page-accessible elements only) */
+iframe#nl-badge-frame,
+iframe[src*="app.netlify.com"],
+[data-netlify-deploy-id] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* DARK THEME — readable text contrast across every storefront section */
+.page-head span { color: #a3a2a0 !important; }
+.order-card .order-id { color: #f4f3ef !important; }
+.order-card .order-items,
+.order-card .order-foot .meta { color: #b3b1ab !important; }
+.order-card .order-foot .total { color: #f4f3ef !important; }
+.stats-grid .stat-val { color: #f4f3ef !important; }
+.stats-grid .stat-lbl { color: #b3b1ab !important; }
+.payment-account strong { color: #f4f3ef !important; }
+.payment-account span { color: #b3b1ab !important; }
+.pill-outline {
+  color: #eeeae2 !important;
+  background: #202024 !important;
+  border-color: #45464b !important;
+}
+.cat-icon, .avatar {
+  background: #242427 !important;
+  color: #f4f3ef !important;
+}
+.cat-card:active, .prod-card:active {
+  background: #202024 !important;
+  border-color: #45464b !important;
+}
+
 </style>
 </head>
 <body>
