@@ -2636,7 +2636,7 @@ function showCheckoutError(message, focusId) {
         const cityA = Array.isArray(a.cities) && a.cities.length ? 1 : 0;
         const cityB = Array.isArray(b.cities) && b.cities.length ? 1 : 0;
         if (cityA !== cityB) return cityB - cityA;
-        return (norm(a.region) ? 1 : 0) - (norm(b.region) ? 1 : 0);
+        return (norm(b.region) ? 1 : 0) - (norm(a.region) ? 1 : 0);
       });
       const zone = matches[0] || null;
       const rawFee = zone?.fee ?? config.default_fee;
