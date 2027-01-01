@@ -1028,8 +1028,17 @@ body.product-open{padding-bottom:0}
 }
 
 
-/* Hide the Netlify Deploy Preview collaboration drawer iframe */
-iframe[src^="https://app.netlify.com"] { display: none !important; }
+<style id="hide-netlify-preview-ui">
+  /* Netlify badge, Drawer iframe, and the injected Deploy Preview wrapper */
+  iframe#nl-badge-frame,
+  iframe[src*="app.netlify.com"],
+  [data-netlify-deploy-id] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+</style>
 </style>
 </head>
 <body>
@@ -2350,5 +2359,97 @@ iframe[src^="https://app.netlify.com"] { display: none !important; }
       run();
     })();
   </script>
+
+<script id="hide-netlify-preview-ui-fallback">
+(() => {
+  const selector =
+    'iframe#nl-badge-frame, iframe[src*="app.netlify.com"], [data-netlify-deploy-id]';
+
+  const observedRoots = new WeakSet();
+  const watchedFrames = new WeakSet();
+
+  function hideMatches(root) {
+    if (!root) return;
+
+    const matches = [];
+    if (root.nodeType === 1 && root.matches?.(selector)) matches.push(root);
+    if (typeof root.querySelectorAll === 'function') {
+      matches.push(...root.querySelectorAll(selector));
+    }
+
+    matches.forEach((element) => element.remove());
+  }
+
+  function watchNestedRoots(root) {
+    if (!root) return;
+
+    const elements = [];
+    if (root.nodeType === 1) elements.push(root);
+    if (typeof root.querySelectorAll === 'function') {
+      elements.push(...root.querySelectorAll('*'));
+    }
+
+    for (const element of elements) {
+      // Global CSS cannot cross a shadow boundary, so watch open roots directly.
+      if (element.shadowRoot) observeRoot(element.shadowRoot);
+
+      // A same-origin iframe document is accessible; cross-origin frames are not.
+      if (element.tagName === 'IFRAME' && !watchedFrames.has(element)) {
+        watchedFrames.add(element);
+        const inspectFrame = () => {
+          try {
+            if (element.contentDocument) observeRoot(element.contentDocument);
+          } catch (_) {
+            // Cross-origin iframe contents cannot be inspected from this page.
+          }
+        };
+        element.addEventListener('load', inspectFrame);
+        inspectFrame();
+      }
+    }
+  }
+
+  function observeRoot(root) {
+    if (!root || observedRoots.has(root)) return;
+    observedRoots.add(root);
+
+    hideMatches(root);
+
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          hideMatches(node);
+          watchNestedRoots(node);
+        }
+      }
+    });
+
+    observer.observe(root, { childList: true, subtree: true });
+    watchNestedRoots(root);
+  }
+
+  // Catch open shadow roots created after this fallback runs.
+  try {
+    const nativeAttachShadow = Element.prototype.attachShadow;
+    Element.prototype.attachShadow = function (init) {
+      const shadowRoot = nativeAttachShadow.call(this, init);
+      if (init && init.mode === 'open') observeRoot(shadowRoot);
+      return shadowRoot;
+    };
+  } catch (_) {
+    // Continue with normal document and MutationObserver handling.
+  }
+
+  if (document.documentElement) {
+    observeRoot(document.documentElement);
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      observeRoot(document.documentElement);
+    }, { once: true });
+  }
+})();
+</script>
+
 </body>
 </html>
