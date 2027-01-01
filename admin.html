@@ -429,8 +429,10 @@ async function loadMore() {
 }
 for (const b of $('tabs').children) b.onclick = () => {
   for (const x of $('tabs').children) { x.classList.toggle('on', x === b); $(x.dataset.t).hidden = x !== b; }
-  if (b.dataset.t === 'homepage') loadHomeManager().catch((e) => { $('hpStatus').textContent = e.message; });
-  else load().catch((e) => say(e.message));
+  if (b.dataset.t === 'homepage') {
+    if (homeManagerLoaded) renderHomeManager();
+    else loadHomeManager().catch((e) => { $('hpStatus').textContent = e.message; });
+  } else load().catch((e) => say(e.message));
 };
 $('settings').onsubmit = async (e) => {
   e.preventDefault();
