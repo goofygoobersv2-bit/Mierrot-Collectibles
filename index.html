@@ -1596,6 +1596,15 @@ button:disabled {
   <div class="toast" id="toast"></div>
 
   <script>
+    // Tell Telegram the storefront shell is ready before the full app logic runs.
+    try {
+      window.Telegram?.WebApp?.ready();
+    } catch (error) {
+      console.warn('Telegram WebApp ready signal failed:', error);
+    }
+  </script>
+
+  <script>
     const ADMIN_USERNAME = 'bebopmm';
     const TERMS_TEXT = '100% full payment · ~1 month ETA · No cancellations';
 
